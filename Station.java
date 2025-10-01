@@ -6,6 +6,28 @@ public class Station {
     private Bool isEmpty ;
     private Bool isFull ;
     private int capacity ;
+    public Station() {
 
+    }
+
+    public void addBikes(Bikes b){
+
+    }
+
+    public void setCapacity(){
+
+    }
+
+    public int getCapacity(){
+
+    }
+
+    public Bool getIsEmpty(){
+
+    }
+
+    public Bool getIsFull(){
+        
+    }
 
 }

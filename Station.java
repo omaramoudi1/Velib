@@ -3,48 +3,63 @@ import java.util.List;
 
 public class Station {
 
-    private List<Bike> nom = new ArrayList<>();
+    private List<Bike> bikes = new ArrayList<>();
     private boolean isEmpty;
     private boolean isFull;
     private int capacity;
 
     
-    public Station(int capacity) {
+
+public Station(int capacity){
+    init(capacity);
+}    
+
+public init(int capacity) {
         this.capacity = capacity;
-        this.isEmpty = true;
-        this.isFull = false;
+        setEmpty(true);
+        setFull(false);
+        this.bikes = new ArrayList<>();
     }
 
-    public void addBikes(Bike b) {
+
+public void addBikes(Bike bike) {
         if (!isFull) {
-            nom.add(b);
-            updateStatus();
+            this.bikes.add(bike);
+            verifyStatus();
+            
         } else {
             System.out.println("Station is full, cannot add more bikes.");
         }
     }
 
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
-        updateStatus();
+private void verifyStatus(){
+    if(bikes.size()==1){
+        setEmpty(false);
+    }
+    if (bikes.size()==capacity){
+        setFull(true)
+    }
+}
+
+public int getCapacity() {
+        return this.capacity;
     }
 
-    public int getCapacity() {
-        return capacity;
+public boolean isEmpty() {
+        return this.isEmpty;
     }
 
-    public boolean getIsEmpty() {
-        return isEmpty;
-    }
+    
+public boolean isFull() {
+        return this.isFull;
+    } 
 
-    // Retourne true si la station est pleine
-    public boolean getIsFull() {
-        return isFull;
-    }
+    
+public void setEmpty(boolean bool){
+    this.isEmpty=bool;
+}
 
-    // Méthode privée pour mettre à jour les statuts isEmpty et isFull
-    private void updateStatus() {
-        isEmpty = nom.isEmpty();
-        isFull = nom.size() >= capacity;
-    }
+public void setFull(boolean bool){
+    this.isFull=bool;
+}
 }

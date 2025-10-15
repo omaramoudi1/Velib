@@ -3,7 +3,7 @@ import java.util.List;
 
 public class Station {
 
-    private List<Bike> bikes = new ArrayList<>();
+    private List<Vehicule> bikes = new ArrayList<>();
     private boolean isEmpty;
     private boolean isFull;
     private int capacity;
@@ -14,7 +14,7 @@ public Station(int capacity){
     init(capacity);
 }    
 
-public init(int capacity) {
+public void init(int capacity) {
         this.capacity = capacity;
         setEmpty(true);
         setFull(false);
@@ -22,7 +22,7 @@ public init(int capacity) {
     }
 
 
-public void addBikes(Bike bike) {
+public void addBikes(Vehicule bike) {
         if (!isFull) {
             this.bikes.add(bike);
             verifyStatus();
@@ -37,7 +37,7 @@ private void verifyStatus(){
         setEmpty(false);
     }
     if (bikes.size()==capacity){
-        setFull(true)
+        setFull(true);
     }
 }
 

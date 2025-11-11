@@ -8,6 +8,8 @@ public abstract class Station {
     private boolean isFull;
     private final int capacity;
 
+    
+
 public Station(int capacity){
     this.capacity = capacity;
     this.velos = new ArrayList<>();

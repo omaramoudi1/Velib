@@ -1,6 +1,6 @@
-public class DecorateurPanier extends DecorateurAccessoire {
+public class DecorateurPanier extends VeloDecorateur {
     public DecorateurPanier(Velo v) { super(v); }
-    @Override protected float surcout() { return 1.0f; }
+    @Override protected float surCout() { return 1.0f; }
 }
 
 

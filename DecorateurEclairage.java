@@ -1,4 +1,4 @@
-public class DecorateurEclairage extends DecorateurAccessoire {
+public class DecorateurEclairage extends VeloDecorateur {
     public DecorateurEclairage(Velo v) { super(v); }
-    @Override protected float surcout() { return 0.5f; }
+    @Override protected float surCout() { return 0.5f; }
 }

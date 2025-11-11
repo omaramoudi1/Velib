@@ -12,6 +12,8 @@ public abstract class VeloDecorateur extends Velo {
 
      @Override
     public float cout() {
-        return interne.cout();
+        return interne.cout() + surCout();
     }
+    
+    protected abstract float surCout();
 }

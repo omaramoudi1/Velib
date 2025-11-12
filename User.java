@@ -11,12 +11,7 @@ public void retire_velo(Velo velo,int tours_restants){
     this.tours_restants=tours_restants;
 }
 public void decrement_tours_restants(){
-    if(tours_restants>0){
-        tours_restants-=1;
-    }
-    else{
-        //error
-    }
+        tours_restants-=1;  
 }
 
 public Velo depose_velo(){

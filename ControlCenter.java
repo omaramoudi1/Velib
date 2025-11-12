@@ -45,19 +45,33 @@ public void addUser(User user){
 }
 
 public void actionParInterval(){
-    verifierVeloEnPanne();
-    // envoyer les velos en pannes au technicien
-    distribuerVelosRepare(velos_en_attente);
-    redistributing();
-    retirer_velo(randomUser());
+verifierVeloEnPanne();
+// envoyer les velos en pannes au technicien
+distribuerVelosRepare(velos_en_attente);
+redistributing();
+retirer_velo(randomUser());
 
+}
+
+// un nombre aleatoire
+public int randomNumber(int n){
+    Random random = new Random();
+    int nb = random.nextInt(n);
+    return nb;
+}
+
+
+// un user aleatoire
+public User randomUser(){
+    int random = randomNumber(users.size());
+    return users.get(random);
 }
 
 public void verifierVeloEnPanne(){
 for(Station st:stations){
     for(Velo velo:st.velos){
 if (velo.nb_locations<=0){
-velo.etat= EtatVehicule.HORS_SERVICE;
+velo.setEtat(EtatVehicule.HORS_SERVICE);
 st.remove(velo);
 velos_en_panne.add(velo);
 }
@@ -85,9 +99,22 @@ loop=true;
 }
 
 public void velo_vole(){
-    boolean vole = Math.random() < 0.3;
+    boolean vole = Math.random() < 0.5;
+    if (vole){
+       Random random = new Random();
+       int numStatChoisie =random.nextInt(stations.size());
+       Station statChoisie = stations.get(numStatChoisie);
+       int numVeloChoisie = random.nextInt(statChoisie.velos.size());
+       Velo veloChoisie = statChoisie.velos.get(numVeloChoisie);
+       statChoisie.remove(veloChoisie);
+       veloChoisie.setEtat(EtatVehicule.VOLE);
+       decrease_nb_bikes();
+       System.out.println("Un " + veloChoisie + "est volé");
+    }
 
 }
+
+
 // round robin methode
 public void redistributing(){
     int moyenne = (nbBikes - nbRentedBikes)/stations.size();
@@ -135,6 +162,7 @@ public void retirer_velo(User user){
 }
 }
 
+
 public void deposer_velo(User user){
     Velo vel=user.depose_velo();
 velos_en_attente.add(vel);
@@ -162,18 +190,6 @@ public int getNbBikes(){
 
 public int getNbRentedBikes(){
     return this.nbRentedBikes;
-}
-
-public int randomNumber(int n){
-    Random random = new Random();
-    int nb = random.nextInt(n);
-    return nb;
-}
-
-
-public User randomUser(){
-    int random = randomNumber(users.size());
-    return users.get(random);
 }
 
 }

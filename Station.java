@@ -9,7 +9,7 @@ public abstract class Station {
     private final int capacity;
 
     
-
+// constructeur avec la capacité de la station
 public Station(int capacity){
     this.capacity = capacity;
     this.velos = new ArrayList<>();
@@ -17,6 +17,7 @@ public Station(int capacity){
     isFull = false;
 }    
 
+// ajouter un velo à la station
 public void addBikes(Velo bike) {
         if (!isFull) {
             this.velos.add(bike);
@@ -27,6 +28,7 @@ public void addBikes(Velo bike) {
         }
     }
 
+//gerer les boolean isEmpty et isFull    
 private void verifyStatus(){
     if(velos.size()==0){
         setEmpty(true);
@@ -37,42 +39,51 @@ private void verifyStatus(){
     } else{setFull(false);}
 }
 
+//la capacité de la station
 public int getCapacity() {
         return this.capacity;
     }
 
+// station vide?
 public boolean isEmpty() {
         return this.isEmpty;
     }
 
-    
+// station plein?    
 public boolean isFull() {
         return this.isFull;
     } 
 
-    
+// isEmpty true/false   
 public void setEmpty(boolean bool){
     this.isEmpty=bool;
 }
 
+// isFull true/false
 public void setFull(boolean bool){
     this.isFull=bool;
 }
 
+//nb de velos disponible dans la station
 public int size(){
     return velos.size();
 }
+
+// retirer le dernier velo de la station
 public Velo remove(){
     Velo vl = velos.remove(velos.size()-1);
+    verifyStatus();
     return vl;
 }
+
+// retirer le velo v de la station
 public void remove(Velo velo){
     if(velos.contains(velo)){
  velos.remove(velo);
+ verifyStatus();
     } else{
         // throw error
     }
 }
-
 
 }

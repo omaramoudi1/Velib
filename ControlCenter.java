@@ -46,15 +46,32 @@ public void addUser(User user){
 
 public void actionParInterval(){
 verifierVeloEnPanne();
+// envoyer les velos en pannes au technicien
 distribuerVelosRepare(velos_en_attente);
 redistributing();
+retirer_velo(randomUser());
+
+}
+
+// un nombre aleatoire
+public int randomNumber(int n){
+    Random random = new Random();
+    int nb = random.nextInt(n);
+    return nb;
+}
+
+
+// un user aleatoire
+public User randomUser(){
+    int random = randomNumber(users.size());
+    return users.get(random);
 }
 
 public void verifierVeloEnPanne(){
 for(Station st:stations){
     for(Velo velo:st.velos){
 if (velo.nb_locations<=0){
-velo.etat= EtatVehicule.HORS_SERVICE;
+velo.setEtat(EtatVehicule.HORS_SERVICE);
 st.remove(velo);
 velos_en_panne.add(velo);
 }
@@ -82,9 +99,22 @@ loop=true;
 }
 
 public void velo_vole(){
-    boolean vole = Math.random() < 0.3;
+    boolean vole = Math.random() < 0.5;
+    if (vole){
+       Random random = new Random();
+       int numStatChoisie =random.nextInt(stations.size());
+       Station statChoisie = stations.get(numStatChoisie);
+       int numVeloChoisie = random.nextInt(statChoisie.velos.size());
+       Velo veloChoisie = statChoisie.velos.get(numVeloChoisie);
+       statChoisie.remove(veloChoisie);
+       veloChoisie.setEtat(EtatVehicule.VOLE);
+       decrease_nb_bikes();
+       System.out.println("Un " + veloChoisie + "est volé");
+    }
 
 }
+
+
 // round robin methode
 public void redistributing(){
     int moyenne = (nbBikes - nbRentedBikes)/stations.size();
@@ -110,48 +140,29 @@ if(min!= null && max!=null && min.size()<nbStatMin && max.size()>nbStatMax){
 } while (loop);
 }
 
-public void retirer_velo(User user){
 
-    int acc=0;
-List<Integer> listAcc=new ArrayList<>();
-    for(Station st:stations){
-        if(st.size()>0){
-            System.out.println("Station numero "+ (acc+1)+":"+st +"\n");
-            listAcc.add(acc);
-        }
-        acc+=1;
-    }
-    System.out.println("Choisir une station:\n");
-    Scanner input1 = new Scanner(System.in);
-   int choix1 = input1.nextInt();
-   if(!listAcc.contains(choix1)){
-    // throw erreur
-   } else{
-Station stationChoisie = stations.get(choix1);
-   System.out.println("Choisir votre velo:\n");
-   Scanner input2 = new Scanner(System.in);
-   int choix2 = input2.nextInt();
-   if(choix2 > stationChoisie.size() + 1){
-    // throw error
-   }
-   else{
-   Velo veloChoisi = stationChoisie.velos.get(choix2);
-      System.out.println("Choisir nb d'interval:\n");
-   Scanner input3 = new Scanner(System.in);
-   int choix3 = input3.nextInt();
-   if (user.getUserBalance()<veloChoisi.cout()*choix3){
-    // throw error
-   }
-   else{
-    user.retire_velo(veloChoisi,choix3);
-stationChoisie.remove(veloChoisi);
-addRentedBike();
-user.payer(veloChoisi.cout()*choix3);
+public void retirer_velo(User user){
+Random random = new Random();
+int nbStation = random.nextInt(stations.size());    
+Station statChoisie = stations.get(nbStation);
+int nbVelo = random.nextInt(statChoisie.size());
+Velo veloChoisie = statChoisie.velos.get(nbVelo);
+int nbTours = random.nextInt(3) + 1;
+float prix = nbTours*veloChoisie.cout();
+if(user.getUserBalance() >= prix){
+user.retire_velo(veloChoisie, nbTours);
+user.payer(prix);
+statChoisie.remove(veloChoisie);
 addUser(user);
 decrease_nb_bikes();
-veloChoisi.nb_locations-=1;
-   }}}
+addRentedBike();
+veloChoisie.etat = EtatVehicule.EN_LOCATION;
 }
+else{
+    throw new IllegalArgumentException("Le User " + user + "n'as pas un solde suffisant pour louer un velo " + veloChoisie + "pour une duréé de " + nbTours);
+}
+}
+
 
 public void deposer_velo(User user){
     Velo vel=user.depose_velo();

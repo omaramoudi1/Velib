@@ -140,26 +140,25 @@ if(min!= null && max!=null && min.size()<nbStatMin && max.size()>nbStatMax){
 } while (loop);
 }
 
-
 public void retirer_velo(User user){
-Random random = new Random();
-int nbStation = random.nextInt(stations.size());    
-Station statChoisie = stations.get(nbStation);
-int nbVelo = random.nextInt(statChoisie.size());
-Velo veloChoisie = statChoisie.velos.get(nbVelo);
-int nbTours = random.nextInt(3) + 1;
-float prix = nbTours*veloChoisie.cout();
-if(user.getUserBalance() >= prix){
-user.retire_velo(veloChoisie, nbTours);
-user.payer(prix);
-statChoisie.remove(veloChoisie);
-addUser(user);
-decrease_nb_bikes();
-addRentedBike();
-veloChoisie.etat = EtatVehicule.EN_LOCATION;
+    Random random = new Random();
+    int nbStation = random.nextInt(stations.size());    
+    Station statChoisie = stations.get(nbStation);
+    int nbVelo = random.nextInt(statChoisie.size());
+    Velo veloChoisie = statChoisie.velos.get(nbVelo);
+    int nbTours = random.nextInt(3) + 1;
+    float prix = nbTours*veloChoisie.cout();
+    if(user.getUserBalance() >= prix){
+        user.retire_velo(veloChoisie, nbTours);
+        user.payer(prix);
+        statChoisie.remove(veloChoisie);
+        addUser(user);
+        decrease_nb_bikes();
+        addRentedBike();
+        veloChoisie.setEtat(EtatVehicule.EN_LOCATION);
 }
-else{
-    throw new IllegalArgumentException("Le User " + user + "n'as pas un solde suffisant pour louer un velo " + veloChoisie + "pour une duréé de " + nbTours);
+    else{
+        throw new IllegalArgumentException("Le User " + user + "n'as pas un solde suffisant pour louer un velo " + veloChoisie + "pour une duréé de " + nbTours);
 }
 }
 

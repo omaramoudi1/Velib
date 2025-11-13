@@ -2,9 +2,11 @@ public class User {
 private float fonds;
 private Velo velo;
 private int tours_restants;
-public User(float fonds){
+private String nom;
+public User(float fonds,String nom){
     this.fonds=fonds;
     tours_restants=0;
+    this.nom=nom;
 }
 public void retire_velo(Velo velo,int tours_restants){
     this.velo=velo;
@@ -31,4 +33,9 @@ public void payer(float somme){
 public int get_nb_tour_restants(){
     return this.tours_restants;
 }
+
+@Override
+    public String toString(){
+        return "User" + this.nom;
+    }
 }

@@ -1,13 +1,15 @@
 import java.util.*;
 public abstract class Ouvrier {
 private List<Velo> velos;
-
-public Ouvrier(){
+protected String nom;
+public Ouvrier(String nom){
     velos = new ArrayList<>(); 
+    this.nom=nom;
 }
 public void reparer_velos(List<Velo> velos){
     this.velos=velos;
     velosEtat();
+    this.nom=nom;
 }
 
 public void velosEtat(){
@@ -21,4 +23,6 @@ public List<Velo> retirer_velos_reparer(){
     velos=null;
     return veloL;
 }
+@Override
+public abstract String toString();
 }

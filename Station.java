@@ -7,14 +7,15 @@ public class Station {
     private boolean isEmpty;
     private boolean isFull;
     private final int capacity;
-
+    private String nom;
     
 // constructeur avec la capacité de la station
-public Station(int capacity){
+public Station(int capacity,String nom){
     this.capacity = capacity;
     this.velos = new ArrayList<>();
     isEmpty = true;
     isFull = false;
+    this.nom=nom;
 }    
 
 // ajouter un velo à la station
@@ -85,5 +86,9 @@ public void remove(Velo velo){
         // throw error
     }
 }
+ @Override
+    public String toString(){
+        return "Station " + this.nom;
+    }
 
 }

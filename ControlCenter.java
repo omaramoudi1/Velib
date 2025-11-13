@@ -47,8 +47,8 @@ incrementer_nb_pose_velos();
 
 // retirer nbRetrait fois des velos par tour
 public void start(){
-    int nbRetrait = users.size()/3;
-    int nbUser;
+    int nbRetrait = users.size()/3 + 1;
+    
     for(int i=0;i<nbRetrait;i++){
         retirer_velo(randomUser());
     }
@@ -56,18 +56,21 @@ public void start(){
 
 // envoyer la liste des velos en panne au technicien
 public void reparer_velos(){
-if(velos_en_panne!=null){
-    Technicien tech = new Technicien();
-    ouvriers.add(tech);
-    tech.reparer_velos(velos_en_panne);
+    if(velos_en_panne!=null){
+        Technicien tech = new Technicien("");
+        ouvriers.add(tech);
+        tech.reparer_velos(velos_en_panne);
+        System.out.println("on a envoye les velos en pannes à " + tech.toString() + "\n");
+    }
 }
-}
-
+//les ouvreies rends les velos qui ont repares
 public void reprendre_velos_ouvriers(){
     if(ouvriers!=null){
-for(Ouvrier ouvrier:ouvriers){
-    distribuerVelos(ouvrier.retirer_velos_reparer());
-}
+    for(Ouvrier ouvrier:ouvriers){
+        distribuerVelos(ouvrier.retirer_velos_reparer());
+         System.out.println(ouvrier.toString() + "a rendu les velos reparé");
+    }
+   
     }
 }
 
@@ -80,6 +83,7 @@ velo.setEtat(EtatVehicule.HORS_SERVICE);
 st.remove(velo);
 velos_en_panne.add(velo);
 decrease_nb_bikes();
+System.out.println("on a retirer " + velo.toString() + "de la station " + st.toString() + "parce qu il est en panne");
 }
     }
 }
@@ -107,6 +111,7 @@ loop=true;
 }
 
 } while(loop);
+System.out.println("on a distribuer les velos en attente");
 }
 
 //incrementer le nb de tours dont le velo n'est pas utilisé
@@ -126,7 +131,7 @@ public void velo_vole(){
        stationRandom.remove(veloRandom);
        veloRandom.setEtat(EtatVehicule.VOLE);
        decrease_nb_bikes();
-       System.out.println("Un " + veloRandom + "est volé");
+       System.out.println(veloRandom.toString()+ " est volé");
        }
 }
 
@@ -153,7 +158,9 @@ if(min!= null && max!=null && min.size()<nbStatMin && max.size()>nbStatMax){
     min.addBikes(v);
     loop = true;
 }
-} while (loop);
+}
+ while (loop);
+System.out.println("on a redistribuer les velos sur tous les stations");
 }}
 
 //laisser le user retier un velo aleatoire si il a un solde suffisant
@@ -170,6 +177,7 @@ public void retirer_velo(User user){
         decrease_nb_bikes();
         addRentedBike();
         veloRandom.setEtat(EtatVehicule.EN_LOCATION);
+        System.out.println(user.toString() + " à retirer un " + veloRandom.toString() );
 }
     else{
         throw new IllegalArgumentException("Le User " + user + "n'as pas un solde suffisant pour louer un velo " + veloRandom + "pour " + nbTours + " tours.\n");
@@ -184,6 +192,7 @@ decrease_nb_rented_bike();
 rendreVeloUser(user);
 velo.nb_tours_non_retire=0;
 velo.nb_locations+=1;
+System.out.println(user.toString() + " a rendu le " + velo.toString() );
 }
 
 //decrementer le nombre de tours restant pour chaque user avec leurs velos
@@ -198,9 +207,10 @@ public void check_user_time(){
     for(User user:usersAvecVelo){
         if(user.get_nb_tour_restants()<=0){
             deposer_velo(user);
-        }
-    }
-}
+            usersAvecVelo.remove(user);
+            addUser(user);
+        }else{}
+}}
 
 //decrementer le nb de velos loué 
 public void decrease_nb_rented_bike(){

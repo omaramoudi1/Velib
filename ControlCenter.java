@@ -8,8 +8,6 @@ private int nbRentedBikes;
 private List<User> users;
 private List<User> usersAvecVelo;
 private List<Velo> velos_en_attente;
-private List<Velo> velos_en_panne;
-private List<Ouvrier> ouvriers;
 private int nb_bikes_disponible=nbBikes-nbRentedBikes;
 // Constructeur
 public ControlCenter(){
@@ -33,9 +31,6 @@ private void init(){
 
 // l'execution de programme à chaque interval de temps
 public void actionParInterval(){
-verifierVeloEnPanne();
-reprendre_velos_ouvriers();
-reparer_velos();
 decrement_user_time_left();
 check_user_time();
 distribuerVelos(velos_en_attente);
@@ -44,6 +39,9 @@ start();
 velo_vole();
 incrementer_nb_pose_velos();
 }
+
+
+
 
 // retirer nbRetrait fois des velos par tour
 public void start(){
@@ -54,35 +52,9 @@ public void start(){
     }
 }
 
-// envoyer la liste des velos en panne au technicien
-public void reparer_velos(){
-if(velos_en_panne!=null){
-    Technicien tech = new Technicien();
-    ouvriers.add(tech);
-    tech.reparer_velos(velos_en_panne);
-}
-}
 
-public void reprendre_velos_ouvriers(){
-    if(ouvriers!=null){
-for(Ouvrier ouvrier:ouvriers){
-    distribuerVelos(ouvrier.retirer_velos_reparer());
-}
-    }
-}
-
-//verifier les velos en pannes et les retirer de leurs stations et les envoyé a la liste de velos en pannes
-public void verifierVeloEnPanne(){
-for(Station st:stations){
-    for(Velo velo:st.velos){
-if (velo.nb_locations<=0){
-velo.setEtat(EtatVehicule.HORS_SERVICE);
-st.remove(velo);
-velos_en_panne.add(velo);
-decrease_nb_bikes();
-}
-    }
-}
+public void ajouterVelosEnAttende(List<Velo> velos){
+    velos_en_attente.addAll(velos);
 }
 
 //distribuer les velos reparé sur les stations(station vide en priorité)
@@ -306,4 +278,7 @@ public int getNbRentedBikes(){
     return this.nbRentedBikes;
 }
 
+public List<Station> getStations(){
+    return this.stations;
+}
 }

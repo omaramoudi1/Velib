@@ -1,6 +1,10 @@
 public class DecorateurPanier extends VeloDecorateur {
-    public DecorateurPanier(Velo v) { super(v); }
+    public DecorateurPanier(Velo v,int n) { super(v,n); }
     @Override protected float surCout() { return 1.0f; }
+
+    public String toString(){
+        return interne.toString() + "avec Panier ";
+    }
 }
 
 

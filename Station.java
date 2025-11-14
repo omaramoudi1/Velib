@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Station {
 
@@ -7,17 +8,54 @@ public class Station {
     private boolean isEmpty;
     private boolean isFull;
     private final int capacity;
-
+    public int comptEmpty;
+    public int comptFull;
+    private int comptVol;
+    private String nom;
     
 // constructeur avec la capacité de la station
-public Station(int capacity){
+public Station(int capacity,String nom){
     this.capacity = capacity;
     this.velos = new ArrayList<>();
     isEmpty = true;
     isFull = false;
+    comptEmpty=0;
+    comptFull=0;
+    comptVol=0;
+    this.nom=nom;
 }    
 
+
+public void incrementVol(){
+    if(size()==1){
+comptVol+=1;
+}}
+
+
+public void vol(){
+      if (velos.isEmpty()) {   // sécurité vital
+        return;
+    } else{
+Random random = new Random();
+int chance = random.nextInt(2);
+if(chance==1){
+    Velo velo= velos.remove(0);
+    System.out.println("Un " + velo.toString() + " est volé de la "+ toString()+ "\n");
+    verifyStatus();
+}
+}}
+
+
+public void incrementEmpty(){
+        comptEmpty+=1;
+}
+
+
+public void incrementFull(){
+       comptFull+=1;
+}
 // ajouter un velo à la station
+
 public void addBikes(Velo bike) {
         if (!isFull) {
             this.velos.add(bike);
@@ -29,14 +67,25 @@ public void addBikes(Velo bike) {
     }
 
 //gerer les boolean isEmpty et isFull    
-private void verifyStatus(){
+public void verifyStatus(){
     if(velos.size()==0){
         setEmpty(true);
+        incrementEmpty();
     }
-    else{setEmpty(false);}
+    else{setEmpty(false);
+    comptEmpty=0;
+    }
     if (velos.size()==capacity){
         setFull(true);
-    } else{setFull(false);}
+        incrementFull();
+    } else{
+        setFull(false);
+        comptFull=0;
+    }
+        incrementVol();
+    if(comptVol>2 && velos.size()==1){
+        vol();
+    }
 }
 
 //la capacité de la station
@@ -86,4 +135,7 @@ public void remove(Velo velo){
     }
 }
 
+public String toString(){
+    return "Station " + this.nom;
+}
 }

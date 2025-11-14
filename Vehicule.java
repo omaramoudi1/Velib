@@ -1,8 +1,11 @@
 public abstract class Vehicule {
     protected EtatVehicule etat = EtatVehicule.DISPONIBLE;
-    private int compteurLocations = 0;
+    protected int compteurLocations = 0;
     protected int nb_locations;
-    protected int nb_tours_non_retire=0;
+public Vehicule(int n){
+    this.nb_locations=n;
+}
+
     public EtatVehicule getEtat() { return etat; }
     public void setEtat(EtatVehicule etat) { this.etat = etat; }
 
@@ -11,4 +14,5 @@ public abstract class Vehicule {
 
     public abstract float cout();
 
+    public abstract String toString();
 }

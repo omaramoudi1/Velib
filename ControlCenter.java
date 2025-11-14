@@ -1,13 +1,10 @@
 import java.util.*;
 
-
 public class ControlCenter{
 private List<Station> stations;
 private int nbBikes;
 private int nbRentedBikes;
-private List<User> users;
-private List<User> usersAvecVelo;
-private List<Velo> velos_en_attente;
+protected List<Velo> velos_en_attente;
 private int nb_bikes_disponible=nbBikes-nbRentedBikes;
 // Constructeur
 public ControlCenter(){
@@ -18,38 +15,15 @@ public ControlCenter(){
 private void init(){
 
     stations = new ArrayList<>();
-    users = new ArrayList<>();
     velos_en_attente= new ArrayList<>();
-    velos_en_panne = new ArrayList<>();
-    usersAvecVelo = new ArrayList<>();
-    ouvriers= new ArrayList<>();
     nbBikes = 0;
     nbRentedBikes = 0;
-   
-
 }
 
 // l'execution de programme à chaque interval de temps
 public void actionParInterval(){
-decrement_user_time_left();
-check_user_time();
 distribuerVelos(velos_en_attente);
-redistributing();
-start();
-velo_vole();
-incrementer_nb_pose_velos();
-}
-
-
-
-
-// retirer nbRetrait fois des velos par tour
-public void start(){
-    int nbRetrait = users.size()/3;
-    int nbUser;
-    for(int i=0;i<nbRetrait;i++){
-        retirer_velo(randomUser());
-    }
+checkStations();
 }
 
 
@@ -60,9 +34,10 @@ public void ajouterVelosEnAttende(List<Velo> velos){
 //distribuer les velos reparé sur les stations(station vide en priorité)
 public void distribuerVelos(List<Velo> liste){
     if (liste == null || liste.isEmpty()) {
-        return;}
+        return;} else{
    boolean loop;
    Station min;
+   boolean dist=false;
     do{
         loop = false;
     min = null;
@@ -74,32 +49,15 @@ Velo velo=liste.remove(0);
 min.addBikes(velo);
 addBike();
 velo.setEtat(EtatVehicule.DISPONIBLE);
-velo.nb_tours_non_retire=0;
 loop=true;
+dist=true;
 }
 
 } while(loop);
+if(dist){
+    System.out.println("On a distribuer les velos en attentes");
 }
-
-//incrementer le nb de tours dont le velo n'est pas utilisé
-public void incrementer_nb_pose_velos(){
-    for(Station station:stations){
-        for(Velo velo:station.velos){
-            velo.nb_tours_non_retire+=1;
-        }
-    }
 }
-
-//algorithm pour potentiellement voler un velo libre
-public void velo_vole(){
-       Station stationRandom = randomStation();
-       Velo veloRandom = randomVelo(stationRandom);
-       if(veloRandom.nb_tours_non_retire>=2){
-       stationRandom.remove(veloRandom);
-       veloRandom.setEtat(EtatVehicule.VOLE);
-       decrease_nb_bikes();
-       System.out.println("Un " + veloRandom + "est volé");
-       }
 }
 
 // round robin methode pour redistribuer les velos entre les stations
@@ -112,6 +70,7 @@ public void redistributing(){
     boolean loop;
     Station min;
     Station max;
+    boolean dist=false;
     do{
         loop = false;
     min = null;
@@ -124,54 +83,23 @@ if(min!= null && max!=null && min.size()<nbStatMin && max.size()>nbStatMax){
     Velo v = max.remove();
     min.addBikes(v);
     loop = true;
+    dist=true;
 }
 } while (loop);
-}}
-
-//laisser le user retier un velo aleatoire si il a un solde suffisant
-public void retirer_velo(User user){
-   Station stationRandom = randomStation();
-    Velo veloRandom = randomVelo(stationRandom);
-    int nbTours = randomNumber(3) + 1;
-    float prix = nbTours*veloRandom.cout();
-    if(user.getUserBalance() >= prix){
-        user.retire_velo(veloRandom, nbTours);
-        user.payer(prix);
-        stationRandom.remove(veloRandom);
-        addRentUser(user);
-        decrease_nb_bikes();
-        addRentedBike();
-        veloRandom.setEtat(EtatVehicule.EN_LOCATION);
-}
-    else{
-        throw new IllegalArgumentException("Le User " + user + "n'as pas un solde suffisant pour louer un velo " + veloRandom + "pour " + nbTours + " tours.\n");
+if(dist){
+    System.out.println("On a redistribuer les velos sur tous les stations");
 }
 }
 
-//le user rend un velo loué
-public void deposer_velo(User user){
-    Velo velo=user.depose_velo();
-velos_en_attente.add(velo);
-decrease_nb_rented_bike();
-rendreVeloUser(user);
-velo.nb_tours_non_retire=0;
-velo.nb_locations+=1;
 }
 
-//decrementer le nombre de tours restant pour chaque user avec leurs velos
-public void decrement_user_time_left(){
-    for(User user:usersAvecVelo){
-        user.decrement_tours_restants();
-    }
+public void checkStations(){
+    for(Station station:stations){
+station.verifyStatus();
+if(station.comptEmpty >2 || station.comptFull>2){
+    redistributing();
 }
-
-//verifier si le user n'as plus de temps restant avec son velo
-public void check_user_time(){
-    for(User user:usersAvecVelo){
-        if(user.get_nb_tour_restants()<=0){
-            deposer_velo(user);
-        }
-    }
+}
 }
 
 //decrementer le nb de velos loué 
@@ -184,42 +112,7 @@ public void decrease_nb_bikes(){
     this.nbBikes-=1;
 }
 
-// un nombre aleatoire
-public int randomNumber(int n){
-    if(n>0){
-    Random random = new Random();
-    int nb = random.nextInt(n);
-    return nb;}
-    else{
-        throw new IllegalArgumentException("n must be positive > 0");
-    }
-}
 
-// un user aleatoire
-public User randomUser(){
-    int random = randomNumber(users.size());
-    return users.get(random);
-}
-
-//une station random
-public Station randomStation(){
-    if(stations.size()>0){
-    int random = randomNumber(stations.size());
-    return stations.get(random);
-} else{
-    throw new IllegalArgumentException("pas de station disponible");
-}}
-
-//un velo random d'une station en parametres
-public Velo randomVelo(Station station){
-    if(station.size()>0){
-    int random = randomNumber(station.size());
-    return station.velos.get(random);
-}
-else{
-    throw new IllegalArgumentException("station vide");
-}
-}
 // ajouter une station à la liste de stations
 public void addStation(Station station){
 this.stations.add(station);
@@ -238,37 +131,6 @@ public void addRentedBike(){
     this.nbRentedBikes+=1;
 }
 
-// ajouter un User au liste de users
-public void addUser(User user){
-    this.users.add(user);
-}
-//deplacer user de la liste des users à la liste de users en possesion de velos
-public void addRentUser(User user){
-    if(this.users.contains(user)){
-    this.users.remove(user);
-    this.usersAvecVelo.add(user);}
-    else{
-        throw new IllegalArgumentException(user + " n'existe pas");
-    }
-}
-
-//rendre le user à la liste des users 
-public void rendreVeloUser(User user){
-    if(this.usersAvecVelo.contains(user)){
-    this.usersAvecVelo.remove(user);
-    addUser(user);
-    }
-    else{
-        throw new IllegalArgumentException(user + "n'as pas un vélo en possesion");
-    }
-}
-
-//ecrire la liste des users
-public void getUsers(){
-    for(User user: users){
-        System.out.println(user);
-    }
-}
 
 public int getNbBikes(){
     return this.nbBikes;

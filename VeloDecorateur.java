@@ -1,8 +1,9 @@
 public abstract class VeloDecorateur extends Velo {
     protected final Velo interne;
 
-    public VeloDecorateur(Velo v) {
+    public VeloDecorateur(Velo v,int n) {
         this.interne = v;
+        super(n);
     }
 
     @Override

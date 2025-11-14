@@ -1,6 +1,10 @@
 public class Technicien extends Ouvrier {
-public Technicien(){
+    private String nom;
+public Technicien(String nom){
     super();
+    this.nom=nom;
 }
-
+public String toString(){
+return "Ouvrier " + this.nom;
+}
 }

@@ -1,3 +1,4 @@
+package velo;
 public class VeloElectrique extends Velo {
 
 

@@ -1,3 +1,8 @@
+package decorateur;
+import velo.Velo;
+import velo.VeloDecorateur;
+
+
 public class DecorateurPanier extends VeloDecorateur {
     public DecorateurPanier(Velo v,int n) { super(v,n); }
     @Override protected float surCout() { return 1.0f; }

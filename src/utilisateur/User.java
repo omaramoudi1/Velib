@@ -1,0 +1,105 @@
+package utilisateur;
+
+import java.util.List;
+import java.util.Random;
+
+import control.ControlCenter;
+import station.Station;
+import vehicule.EtatVehicule;
+import velo.Velo;
+
+public class User {
+    private float fonds;
+    private Velo velo;
+    private String nom;
+
+    public User(float fonds, String nom) {
+        this.fonds = fonds;
+        this.nom = nom;
+    }
+
+    public void actionParInterval(ControlCenter center) {
+        deposer_velo(center);
+        retire_velo(center);
+    }
+
+    // le user rend un velo loué
+    public void deposer_velo(ControlCenter center) {
+        if (velo != null) {
+            velo.setEtat(EtatVehicule.DISPONIBLE);
+            velo.incrementerLocations();
+            center.getVelos_En_Attente().add(velo);
+            center.decrease_nb_rented_bike();
+            System.out.println("le " + toString() + " a deposé le " + velo.toString() + "\n");
+            velo = null;
+
+        }
+    }
+
+    // le user retire un velo
+    public void retire_velo(ControlCenter center) {
+        Station stationRandom = randomStation(center);
+        Velo veloRandom = randomVelo(stationRandom);
+        float prix = veloRandom.cout();
+        if (getUserBalance() >= prix) {
+            stationRandom.remove(veloRandom);
+            center.decrease_nb_bikes();
+            center.addRentedBike();
+            veloRandom.setEtat(EtatVehicule.EN_LOCATION);
+            this.velo = veloRandom;
+            System.out.println(
+                    "le " + toString() + " a retiré un " + veloRandom.toString() + " de " + stationRandom.toString());
+            payer(prix);
+        } else {
+            throw new IllegalArgumentException(
+                    "Le User " + toString() + "n'as pas un solde suffisant pour louer un velo " + veloRandom + "\n"
+                            + "solde du " + toString() + " " + this.fonds
+                            + "\n" + "prix du velo: " + prix + "\n");
+        }
+    }
+
+    // une station random
+    public Station randomStation(ControlCenter center) {
+        List<Station> stations = center.getStations();
+        if (stations.size() > 0) {
+            int random = randomNumber(stations.size());
+            return stations.get(random);
+        } else {
+            throw new IllegalArgumentException("pas de station disponible");
+        }
+    }
+
+    // un velo random d'une station en parametres
+    public Velo randomVelo(Station station) {
+        if (station.size() > 0) {
+            int random = randomNumber(station.size());
+            return station.getVelos().get(random);
+        } else {
+            throw new IllegalArgumentException("station vide");
+        }
+    }
+
+    // un nombre aleatoire
+    public int randomNumber(int n) {
+        if (n > 0) {
+            Random random = new Random();
+            int nb = random.nextInt(n);
+            return nb;
+        } else {
+            throw new IllegalArgumentException("n must be positive > 0");
+        }
+    }
+
+    public float getUserBalance() {
+        return this.fonds;
+    }
+
+    public void payer(float somme) {
+        this.fonds = fonds - somme;
+        System.out.println(" et a payé :" + somme + "\n");
+    }
+
+    public String toString() {
+        return "User " + this.nom;
+    }
+}

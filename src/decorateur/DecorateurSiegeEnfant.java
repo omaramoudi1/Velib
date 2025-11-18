@@ -1,7 +1,7 @@
 package decorateur;
 
-import velo.Velo;
-import velo.VeloDecorateur;
+import vehicule.velo.Velo;
+import vehicule.velo.VeloDecorateur;
 
 public class DecorateurSiegeEnfant extends VeloDecorateur {
     public DecorateurSiegeEnfant(Velo v, int n) {

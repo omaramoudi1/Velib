@@ -1,6 +1,6 @@
 package decorateur;
-import velo.Velo;
-import velo.VeloDecorateur;
+import vehicule.velo.Velo;
+import vehicule.velo.VeloDecorateur;
 
 
 public class DecorateurEclairage extends VeloDecorateur {

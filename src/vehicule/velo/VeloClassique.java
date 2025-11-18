@@ -1,4 +1,4 @@
-package velo;
+package vehicule.velo;
 public class VeloClassique extends Velo {
     @Override
     protected float prixBase() {

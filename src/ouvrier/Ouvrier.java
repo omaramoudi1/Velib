@@ -1,11 +1,11 @@
-package utilisateur;
+package ouvrier;
 
 import java.util.*;
 
 import control.ControlCenter;
 import station.Station;
 import vehicule.EtatVehicule;
-import velo.Velo;
+import vehicule.velo.Velo;
 
 public abstract class Ouvrier {
     private List<Velo> velos = new ArrayList<>();

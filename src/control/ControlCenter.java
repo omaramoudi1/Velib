@@ -4,7 +4,7 @@ import java.util.*;
 
 import station.Station;
 import vehicule.EtatVehicule;
-import velo.Velo;
+import vehicule.velo.Velo;
 
 public class ControlCenter {
     private List<Station> stations;

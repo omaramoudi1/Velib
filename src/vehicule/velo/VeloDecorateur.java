@@ -1,4 +1,4 @@
-package velo;
+package vehicule.velo;
 
 public abstract class VeloDecorateur extends Velo {
     protected final Velo interne;

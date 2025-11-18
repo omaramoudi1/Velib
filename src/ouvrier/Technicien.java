@@ -1,4 +1,4 @@
-package utilisateur;
+package ouvrier;
 
 public class Technicien extends Ouvrier {
     private String nom;

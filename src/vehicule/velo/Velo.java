@@ -1,4 +1,4 @@
-package velo;
+package vehicule.velo;
 import vehicule.Vehicule;
 
 public abstract class Velo extends Vehicule {

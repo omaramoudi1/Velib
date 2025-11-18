@@ -6,7 +6,7 @@ import java.util.Random;
 import control.ControlCenter;
 import station.Station;
 import vehicule.EtatVehicule;
-import velo.Velo;
+import vehicule.velo.Velo;
 
 public class User {
     private float fonds;

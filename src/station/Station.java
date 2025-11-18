@@ -3,8 +3,7 @@ package station;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
-import velo.Velo;
+import vehicule.velo.Velo;
 
 public class Station {
 

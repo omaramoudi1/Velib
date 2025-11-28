@@ -6,7 +6,7 @@ import java.util.Random;
 import control.ControlCenter;
 import station.Station;
 import vehicule.EtatVehicule;
-import vehicule.velo.Velo;
+import vehicule.velo.*;
 
 public class User {
     private float fonds;
@@ -28,11 +28,15 @@ public class User {
         if (velo != null) {
             velo.setEtat(EtatVehicule.DISPONIBLE);
             velo.incrementerLocations();
-            center.getVelos_En_Attente().add(velo);
+            Station station;
+            do {
+                station = randomStation(center);
+            } while (station.isFull());
+            station.addBikes(velo);
             center.decrease_nb_rented_bike();
-            System.out.println("le " + toString() + " a deposé le " + velo.toString() + "\n");
+            System.out.println(
+                    "le " + toString() + " a deposé le " + velo.toString() + " dans la " + station.toString() + "\n");
             velo = null;
-
         }
     }
 

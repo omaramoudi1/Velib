@@ -59,13 +59,14 @@ public class Station {
     // ajouter un velo à la station
 
     public void addBikes(Velo bike) {
-        if (!isFull) {
+        try{
             this.velos.add(bike);
             verifyStatus();
-
-        } else {
-            // error
+        } catch(Exception e){
+            System.out.println("Station pleine!");
         }
+        
+            
     }
 
     // gerer les boolean isEmpty et isFull
@@ -127,9 +128,13 @@ public class Station {
 
     // retirer le dernier velo de la station
     public Velo remove() {
+        if(velos.size()>0){
         Velo vl = velos.remove(velos.size() - 1);
         verifyStatus();
-        return vl;
+        return vl;}
+        else{
+            throw new RuntimeException("station vide!");
+        }
     }
 
     // retirer le velo v de la station
@@ -138,7 +143,7 @@ public class Station {
             velos.remove(velo);
             verifyStatus();
         } else {
-            // throw error
+            throw new IllegalArgumentException("Velo pas trouvable dans la station");
         }
     }
 

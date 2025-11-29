@@ -11,18 +11,19 @@ public abstract class Ouvrier {
     private List<Velo> velos = new ArrayList<>();
     private ControlCenter center;
 
-    public Ouvrier() {
+    public Ouvrier(ControlCenter center) {
         velos = new ArrayList<>();
+        this.center=center;
     }
 
-    public void actionParInterval(ControlCenter center) {
+    public void actionParInterval() {
         reprendre_velos_ouvriers();
-        verifierVeloEnPanne(center);
+        verifierVeloEnPanne();
     }
 
     // verifier les velos en pannes et les retirer de leurs stations
     // et les envoyé a la liste de velos
-    public void verifierVeloEnPanne(ControlCenter center) {
+    public void verifierVeloEnPanne() {
         boolean ajouter = false;
         for (Station st : center.getStations()) {
             if (!st.isEmpty()) {
@@ -43,7 +44,6 @@ public abstract class Ouvrier {
                 }
             }
             if (ajouter) {
-                this.center = center;
                 velosEtat();
             }
         }
@@ -51,7 +51,7 @@ public abstract class Ouvrier {
 
     // renvoyer les velos reparer au control center
     public void reprendre_velos_ouvriers() {
-        if (center != null) {
+        if (velos.size()>0) {
             for (Velo velo : velos) {
                 velo.setEtat(EtatVehicule.DISPONIBLE);
             }

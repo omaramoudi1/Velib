@@ -71,7 +71,7 @@ public class ControlCenter {
 
     // round robin methode pour redistribuer les velos entre les stations
     public void redistributing() {
-        if (nb_bikes_disponible != 0) {
+        if (nb_bikes_disponible > 0) {
             int moyenne = nb_bikes_disponible / stations.size();
             int nbStatMin = moyenne;
             int nbStatMax = moyenne + 1;

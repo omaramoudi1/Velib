@@ -19,8 +19,12 @@ public class User {
     }
 
     public void actionParInterval(ControlCenter center) {
+        try{
         deposer_velo(center);
-        retire_velo(center);
+        retire_velo(center);}
+        catch(Exception e){
+            System.out.println(e);
+        }
     }
 
     // le user rend un velo loué
@@ -42,7 +46,8 @@ public class User {
 
     // le user retire un velo
     public void retire_velo(ControlCenter center) {
-        Station stationRandom = randomStation(center);
+        try{Station stationRandom = randomStation(center);
+        try{
         Velo veloRandom = randomVelo(stationRandom);
         float prix = veloRandom.cout();
         if (getUserBalance() >= prix) {
@@ -59,8 +64,15 @@ public class User {
                     "Le User " + toString() + "n'as pas un solde suffisant pour louer un velo " + veloRandom + "\n"
                             + "solde du " + toString() + " " + this.fonds
                             + "\n" + "prix du velo: " + prix + "\n");
+        }}
+        catch(RuntimeException e){
+            System.out.println("Le " + this.toString() + " à voulu louer un velo de la " + stationRandom.toString() + " mais elle est vide");
         }
     }
+    catch(Exception e){
+        System.out.println(e);
+    }
+}
 
     // une station random
     public Station randomStation(ControlCenter center) {
@@ -99,8 +111,12 @@ public class User {
     }
 
     public void payer(float somme) {
+        if(this.fonds>=somme){
         this.fonds = fonds - somme;
         System.out.println(" et a payé :" + somme + "\n");
+        }else {
+            throw new RuntimeException(this.toString() + " n'a pas la somme à payer");
+        }
     }
 
     public String toString() {

@@ -3,6 +3,8 @@ package station;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import control.ControlCenter;
 import vehicule.velo.Velo;
 
 public class Station {
@@ -16,9 +18,9 @@ public class Station {
     public int comptFull;
     private int comptVol;
     private String nom;
-
+    private ControlCenter center;
     // constructeur avec la capacité de la station
-    public Station(int capacity, String nom) {
+    public Station(ControlCenter center,int capacity, String nom) {
         this.capacity = capacity;
         this.velos = new ArrayList<>();
         isEmpty = true;
@@ -27,6 +29,7 @@ public class Station {
         comptFull = 0;
         comptVol = 0;
         this.nom = nom;
+        this.center=center;
     }
 
     public void incrementVol() {
@@ -36,18 +39,13 @@ public class Station {
     }
 
     public void vol() {
-        if (velos.isEmpty()) { // sécurité vital
-            return;
-        } else {
-            Random random = new Random();
-            int chance = random.nextInt(2);
-            if (chance == 1) {
+
                 Velo velo = velos.remove(0);
                 System.out.println("Un " + velo.toString() + " est volé de la " + toString() + "\n");
+                center.decrease_nb_bikes();
                 verifyStatus();
             }
-        }
-    }
+     
 
     public void incrementEmpty() {
         comptEmpty += 1;
@@ -56,12 +54,17 @@ public class Station {
     public void incrementFull() {
         comptFull += 1;
     }
-    // ajouter un velo à la station
 
+    public void retourner_bike(Velo velo){
+        addBikes(velo);
+        center.decrease_nb_rented_bike();
+    }
+        // ajouter un velo à la station
     public void addBikes(Velo bike) {
         try{
             this.velos.add(bike);
             verifyStatus();
+            center.addBike();
         } catch(Exception e){
             System.out.println("Station pleine!");
         }
@@ -87,10 +90,16 @@ public class Station {
         }
         incrementVol();
         if (comptVol > 2 && velos.size() == 1) {
-            vol();
+       essayer_voler();
         }
     }
-
+public void essayer_voler(){
+ Random random = new Random();
+            int chance = random.nextInt(2);
+            if (chance == 1) {
+            vol();
+            }
+}
     public List<Velo> getVelos() {
         return this.velos;
     }
@@ -137,11 +146,23 @@ public class Station {
         }
     }
 
+
+    public void louer_velo(Velo velo){
+        try{
+        remove(velo);
+        center.addRentedBike();
+    }
+        catch(Exception e){
+            System.out.println(e);
+        }
+
+    }
     // retirer le velo v de la station
     public void remove(Velo velo) {
         if (velos.contains(velo)) {
             velos.remove(velo);
             verifyStatus();
+            center.decrease_nb_bikes();
         } else {
             throw new IllegalArgumentException("Velo pas trouvable dans la station");
         }

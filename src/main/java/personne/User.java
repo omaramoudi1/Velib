@@ -1,4 +1,4 @@
-package utilisateur;
+package personne;
 
 import java.util.List;
 import java.util.Random;
@@ -8,27 +8,27 @@ import station.Station;
 import vehicule.EtatVehicule;
 import vehicule.velo.*;
 
-public class User {
+public class User extends Personne{
     private float fonds;
     private Velo velo;
-    private String nom;
-
-    public User(float fonds, String nom) {
-        this.fonds = fonds;
-        this.nom = nom;
+    private ControlCenter center;
+    public User(float fonds, String nom,ControlCenter center) {
+        super(nom);
+        this.fonds = fonds;  
+        this.center=center;
     }
 
     public void actionParInterval(ControlCenter center) {
         try{
-        deposer_velo(center);
-        retire_velo(center);}
+        deposer_velo();
+        retire_velo();}
         catch(Exception e){
             System.out.println(e);
         }
     }
 
     // le user rend un velo loué
-    public void deposer_velo(ControlCenter center) {
+    public void deposer_velo() {
         if (velo != null) {
             velo.setEtat(EtatVehicule.DISPONIBLE);
             velo.incrementerLocations();
@@ -36,8 +36,7 @@ public class User {
             do {
                 station = randomStation(center);
             } while (station.isFull());
-            station.addBikes(velo);
-            center.decrease_nb_rented_bike();
+            station.retourner_bike(velo);
             System.out.println(
                     "le " + toString() + " a deposé le " + velo.toString() + " dans la " + station.toString() + "\n");
             velo = null;
@@ -45,25 +44,26 @@ public class User {
     }
 
     // le user retire un velo
-    public void retire_velo(ControlCenter center) {
+    @Override
+    public void retire_velo(){
+        if(velo != null){return;}
         try{Station stationRandom = randomStation(center);
         try{
         Velo veloRandom = randomVelo(stationRandom);
         float prix = veloRandom.cout();
         if (getUserBalance() >= prix) {
-            stationRandom.remove(veloRandom);
-            center.decrease_nb_bikes();
-            center.addRentedBike();
+            stationRandom.louer_velo(veloRandom);
             veloRandom.setEtat(EtatVehicule.EN_LOCATION);
             this.velo = veloRandom;
             System.out.println(
                     "le " + toString() + " a retiré un " + veloRandom.toString() + " de " + stationRandom.toString());
             payer(prix);
         } else {
-            throw new IllegalArgumentException(
+            System.out.println(
                     "Le User " + toString() + "n'as pas un solde suffisant pour louer un velo " + veloRandom + "\n"
                             + "solde du " + toString() + " " + this.fonds
                             + "\n" + "prix du velo: " + prix + "\n");
+                            return;
         }}
         catch(RuntimeException e){
             System.out.println("Le " + this.toString() + " à voulu louer un velo de la " + stationRandom.toString() + " mais elle est vide");

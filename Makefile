@@ -1,38 +1,28 @@
-MAIN_CLASS = vehicule.Velib
-PROJECT_NAME = coo_suresh_amoudi
-JAR_FILE = target/$(PROJECT_NAME)-1.0-SNAPSHOT.jar
+# ---------------------------------------------------------
+# Makefile pour projet Maven
+# ---------------------------------------------------------
 
-.PHONY: all clean build run test javadoc site jar
+# Cible par défaut : compile
+default: compile
 
-all: clean build
-
-clean:
-	@echo "🧹 Cleaning project..."
-	mvn -q clean
-
-build:
-	@echo "⚙️  Compiling sources..."
+# Compile le projet
+compile:
 	mvn -q compile
 
+# Exécute la classe principale Velib située dans src/main/java/
 run:
-	@echo "🚴 Running Vélib simulation..."
-	mvn -q exec:java -Dexec.mainClass=$(MAIN_CLASS)
+	mvn -q exec:java -Dexec.mainClass=Velib
 
+# Lance les tests JUnit
 test:
-	@echo "🧪 Running JUnit tests..."
 	mvn -q test
 
-javadoc:
-	@echo "📚 Generating Javadoc..."
-	mvn -q javadoc:javadoc
-	@echo "➡️  Docs available in target/site/apidocs/index.html"
+# Nettoie les fichiers compilés
+clean:
+	mvn -q clean
 
-site:
-	@echo "🌐 Generating full Maven site..."
-	mvn -q site
-	@echo "➡️  Site available in target/site/index.html"
+# Clean + compile
+rebuild: clean compile
 
-jar:
-	@echo "📦 Packaging into JAR..."
-	mvn -q package -DskipTests
-	@echo "✅ JAR generated: $(JAR_FILE)"
+# Compile + test + run
+all: compile test run

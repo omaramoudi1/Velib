@@ -122,4 +122,10 @@ public class User extends Personne{
     public String toString() {
         return "User " + this.nom;
     }
+
+    
+    protected void setVeloForTest(Velo v) {
+        this.velo = v;
+    }
+
 }

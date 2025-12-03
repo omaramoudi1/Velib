@@ -39,7 +39,7 @@ A simulation loop (10 turns) runs where:
 
 ### a) Clone the Repository
 ```bash
-git clone <YOUR_GITLAB_REPO_URL> coo_suresh_amoudi
+git clone <YOUR_GITLAB_REPO_URL> 
 cd coo_suresh_amoudi
 ```
 
@@ -50,7 +50,7 @@ cd coo_suresh_amoudi
 #### Using Maven:
 ```bash
 mvn clean compile
-mvn -q exec:java -Dexec.mainClass=vehicule.Velib
+mvn -q exec:java -Dexec.mainClass=Velib
 ```
 
 #### Or run directly with Java:

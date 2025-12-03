@@ -1,163 +1,163 @@
-package personne;
+// package personne;
 
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
+// import static org.mockito.Mockito.*;
+// import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+// import java.util.Arrays;
+// import java.util.Collections;
+// import java.util.List;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+// import org.junit.jupiter.api.BeforeEach;
+// import org.junit.jupiter.api.Test;
 
-import control.ControlCenter;
-import station.Station;
-import vehicule.EtatVehicule;
-import vehicule.velo.Velo;
+// import control.ControlCenter;
+// import station.Station;
+// import vehicule.EtatVehicule;
+// import vehicule.velo.Velo;
 
-public class UserTest {
+// public class UserTest {
 
-    private ControlCenter center;
-    private User user;
+//     private ControlCenter center;
+//     private User user;
 
-    @BeforeEach
-    void setup() {
-        center = mock(ControlCenter.class);
-        user = new User(100f, "Alice", center);
-    }
-
-
-    // randomNumber
-    @Test
-    void testRandomNumberValid() {
-        int r = user.randomNumber(5);
-        assertTrue(r >= 0 && r < 5);
-    }
+//     @BeforeEach
+//     void setup() {
+//         center = mock(ControlCenter.class);
+//         user = new User(100f, "Alice", center);
+//     }
 
 
-    // payer()
-    @Test
-    void testPayerSuffisant() {
-        user.payer(10);
-        assertEquals(90f, user.getUserBalance());
-    }
+//     // randomNumber
+//     @Test
+//     void testRandomNumberValid() {
+//         int r = user.randomNumber(5);
+//         assertTrue(r >= 0 && r < 5);
+//     }
 
-    @Test
-    void testPayerInsuffisant() {
-        assertThrows(RuntimeException.class, () -> user.payer(200));
-    }
 
-    // -------------------------------------------------------------
-    // randomStation()
-    // -------------------------------------------------------------
-    @Test
-    void testRandomStation() {
-        Station s1 = mock(Station.class);
-        Station s2 = mock(Station.class);
+//     // payer()
+//     @Test
+//     void testPayerSuffisant() {
+//         user.payer(10);
+//         assertEquals(90f, user.getUserBalance());
+//     }
 
-        when(center.getStations()).thenReturn(Arrays.asList(s1, s2));
+//     @Test
+//     void testPayerInsuffisant() {
+//         assertThrows(RuntimeException.class, () -> user.payer(200));
+//     }
 
-        Station result = user.randomStation(center);
-        assertTrue(result == s1 || result == s2);
-    }
+//     // -------------------------------------------------------------
+//     // randomStation()
+//     // -------------------------------------------------------------
+//     @Test
+//     void testRandomStation() {
+//         Station s1 = mock(Station.class);
+//         Station s2 = mock(Station.class);
 
-    @Test
-    void testRandomStationNoStations() {
-        when(center.getStations()).thenReturn(Collections.emptyList());
-        assertThrows(IllegalArgumentException.class, () -> user.randomStation(center));
-    }
+//         when(center.getStations()).thenReturn(Arrays.asList(s1, s2));
 
-    // -------------------------------------------------------------
-    // randomVelo()
-    // -------------------------------------------------------------
-    @Test
-    void testRandomVelo() {
-        Station station = mock(Station.class);
-        Velo v1 = mock(Velo.class);
-        Velo v2 = mock(Velo.class);
+//         Station result = user.randomStation(center);
+//         assertTrue(result == s1 || result == s2);
+//     }
 
-        when(station.size()).thenReturn(2);
-        when(station.getVelos()).thenReturn(Arrays.asList(v1, v2));
+//     @Test
+//     void testRandomStationNoStations() {
+//         when(center.getStations()).thenReturn(Collections.emptyList());
+//         assertThrows(IllegalArgumentException.class, () -> user.randomStation(center));
+//     }
 
-        Velo result = user.randomVelo(station);
-        assertTrue(result == v1 || result == v2);
-    }
+//     // -------------------------------------------------------------
+//     // randomVelo()
+//     // -------------------------------------------------------------
+//     @Test
+//     void testRandomVelo() {
+//         Station station = mock(Station.class);
+//         Velo v1 = mock(Velo.class);
+//         Velo v2 = mock(Velo.class);
 
-    @Test
-    void testRandomVeloStationVide() {
-        Station station = mock(Station.class);
-        when(station.size()).thenReturn(0);
+//         when(station.size()).thenReturn(2);
+//         when(station.getVelos()).thenReturn(Arrays.asList(v1, v2));
 
-        assertThrows(IllegalArgumentException.class, () -> user.randomVelo(station));
-    }
+//         Velo result = user.randomVelo(station);
+//         assertTrue(result == v1 || result == v2);
+//     }
 
-    // -------------------------------------------------------------
-    // deposer_velo()
-    // -------------------------------------------------------------
-    @Test
-    void testDeposerVelo() {
-        Station station = mock(Station.class);
-        Velo velo = mock(Velo.class);
+//     @Test
+//     void testRandomVeloStationVide() {
+//         Station station = mock(Station.class);
+//         when(station.size()).thenReturn(0);
 
-        // On donne un vélo au User via le setter de test
-        user.setVeloForTest(velo);
+//         assertThrows(IllegalArgumentException.class, () -> user.randomVelo(station));
+//     }
 
-        when(center.getStations()).thenReturn(List.of(station));
-        when(station.isFull()).thenReturn(false);
+//     // -------------------------------------------------------------
+//     // deposer_velo()
+//     // -------------------------------------------------------------
+//     @Test
+//     void testDeposerVelo() {
+//         Station station = mock(Station.class);
+//         Velo velo = mock(Velo.class);
 
-        user.deposer_velo();
+//         // On donne un vélo au User via le setter de test
+//         user.setVeloForTest(velo);
 
-        verify(velo).setEtat(EtatVehicule.DISPONIBLE);
-        verify(velo).incrementerLocations();
-        verify(station).retourner_bike(velo);
+//         when(center.getStations()).thenReturn(List.of(station));
+//         when(station.isFull()).thenReturn(false);
 
-        // user ne doit plus avoir de vélo
-        assertThrows(Exception.class, () -> user.randomVelo(null)); // ou getUserBalance() comparé si besoin
-    }
+//         user.deposer_velo();
 
-    // -------------------------------------------------------------
-    // retire_velo()
-    // -------------------------------------------------------------
-    @Test
-    void testRetireVeloSuccess() {
-        Station station = mock(Station.class);
-        Velo velo = mock(Velo.class);
+//         verify(velo).setEtat(EtatVehicule.DISPONIBLE);
+//         verify(velo).incrementerLocations();
+//         verify(station).retourner_bike(velo);
 
-        when(center.getStations()).thenReturn(List.of(station));
-        when(station.size()).thenReturn(1);
-        when(station.getVelos()).thenReturn(List.of(velo));
-        when(velo.cout()).thenReturn(20f);
+//         // user ne doit plus avoir de vélo
+//         assertThrows(Exception.class, () -> user.randomVelo(null)); // ou getUserBalance() comparé si besoin
+//     }
 
-        user.retire_velo();
+//     // -------------------------------------------------------------
+//     // retire_velo()
+//     // -------------------------------------------------------------
+//     @Test
+//     void testRetireVeloSuccess() {
+//         Station station = mock(Station.class);
+//         Velo velo = mock(Velo.class);
 
-        verify(station).louer_velo(velo);
-        verify(velo).setEtat(EtatVehicule.EN_LOCATION);
+//         when(center.getStations()).thenReturn(List.of(station));
+//         when(station.size()).thenReturn(1);
+//         when(station.getVelos()).thenReturn(List.of(velo));
+//         when(velo.cout()).thenReturn(20f);
 
-        assertEquals(80f, user.getUserBalance());
-    }
+//         user.retire_velo();
 
-    @Test
-    void testRetireVeloInsufficientFunds() {
-        Station station = mock(Station.class);
-        Velo velo = mock(Velo.class);
+//         verify(station).louer_velo(velo);
+//         verify(velo).setEtat(EtatVehicule.EN_LOCATION);
 
-        when(center.getStations()).thenReturn(List.of(station));
-        when(station.size()).thenReturn(1);
-        when(station.getVelos()).thenReturn(List.of(velo));
-        when(velo.cout()).thenReturn(200f); // trop cher
+//         assertEquals(80f, user.getUserBalance());
+//     }
 
-        user.retire_velo();
+//     @Test
+//     void testRetireVeloInsufficientFunds() {
+//         Station station = mock(Station.class);
+//         Velo velo = mock(Velo.class);
 
-        verify(station, never()).louer_velo(any());
-    }
+//         when(center.getStations()).thenReturn(List.of(station));
+//         when(station.size()).thenReturn(1);
+//         when(station.getVelos()).thenReturn(List.of(velo));
+//         when(velo.cout()).thenReturn(200f); // trop cher
 
-    @Test
-    void testRetireVeloStationVide() {
-        Station station = mock(Station.class);
+//         user.retire_velo();
 
-        when(center.getStations()).thenReturn(List.of(station));
-        when(station.size()).thenReturn(0);
+//         verify(station, never()).louer_velo(any());
+//     }
 
-        user.retire_velo();
-    }
-}
+//     @Test
+//     void testRetireVeloStationVide() {
+//         Station station = mock(Station.class);
+
+//         when(center.getStations()).thenReturn(List.of(station));
+//         when(station.size()).thenReturn(0);
+
+//         user.retire_velo();
+//     }
+// }

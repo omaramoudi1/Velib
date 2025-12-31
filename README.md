@@ -43,8 +43,8 @@ mvn site**Localisation :** `target/site/index.html`
 mvn clean compile
 
 # Exécuter le programme
-mvn -q exec:java -Dexec.mainClass=app.Velib#### Méthode 2 : Utilisation directe de Java
-ash
+mvn -q exec:java -Dexec.mainClass=app.Velib
+#### Méthode 2 : Utilisation directe de Java bash
 # Compiler
 javac -d classes $(find src/main/java -name "*.java")
 
@@ -54,7 +54,7 @@ java -cp classes app.Velib
 # Nettoyer (optionnel)
 rm -r classes
 #### Méthode 3 : Utilisation du Makefile
-sh
+
 # Compiler
 make compile
 

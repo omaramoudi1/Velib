@@ -7,24 +7,21 @@ import vehicule.EtatVehicule;
 import vehicule.velo.Velo;
 
 public class ControlCenter {
-    private List<Station> stations;
-    private int nbBikes;
-    private int nbRentedBikes;
-    protected List<Velo> velos_en_attente;
+    private List<Station> stations = new ArrayList<>();
+    private int nbBikes = 0;
+    private int nbRentedBikes = 0;
+    protected List<Velo> velos_en_attente = new ArrayList<>();
     private int nb_bikes_disponible = nbBikes - nbRentedBikes;
 
+    private static final ControlCenter controlCenter = new ControlCenter();
+
     // Constructeur
-    public ControlCenter() {
-        init();
+    private ControlCenter() {
+
     }
 
-    // Constructeur
-    private void init() {
-
-        stations = new ArrayList<>();
-        velos_en_attente = new ArrayList<>();
-        nbBikes = 0;
-        nbRentedBikes = 0;
+    public static ControlCenter getInstance() {
+        return controlCenter;
     }
 
     // l'execution de programme à chaque interval de temps
@@ -106,6 +103,14 @@ public class ControlCenter {
 
     }
 
+    public void reset() {
+        stations.clear();
+        velos_en_attente.clear();
+        nbBikes = 0;
+        nbRentedBikes = 0;
+        nb_bikes_disponible = 0;
+    }
+
     public void checkStations() {
         for (Station station : stations) {
             station.verifyStatus();
@@ -143,10 +148,9 @@ public class ControlCenter {
         this.nbRentedBikes += 1;
     }
 
-    public List<Velo> getVelos_En_Attente(){
+    public List<Velo> getVelos_En_Attente() {
         return this.velos_en_attente;
     }
-
 
     public int getNbBikes() {
         return this.nbBikes;

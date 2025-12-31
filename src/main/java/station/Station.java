@@ -41,7 +41,7 @@ public class Station {
     public void vol() {
 
                 Velo velo = velos.remove(0);
-                System.out.println("Un " + velo.toString() + " est volé de la " + toString() + "\n");
+                System.out.println("Un " + velo.toString() + " est vole de la " + toString() + "\n");
                 center.decrease_nb_bikes();
                 verifyStatus();
             }

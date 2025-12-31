@@ -20,7 +20,8 @@ public class ControlCenterTest {
 
     @BeforeEach
     void setup() {
-        center = new ControlCenter();
+        center = ControlCenter.getInstance();
+        center.reset();
     }
 
     @Test
@@ -173,7 +174,8 @@ public class ControlCenterTest {
         // et nécessite que nbBikes > nbRentedBikes
         center.redistributing();
 
-        // La redistribution peut ne pas se produire si les conditions ne sont pas remplies
+        // La redistribution peut ne pas se produire si les conditions ne sont pas
+        // remplies
         // On vérifie juste que la méthode s'exécute sans erreur
         assertTrue(s1.size() >= 0 && s1.size() <= 5);
         assertTrue(s2.size() >= 0 && s2.size() <= 5);

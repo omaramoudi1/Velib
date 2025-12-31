@@ -13,7 +13,7 @@ public abstract class Ouvrier {
 
     public Ouvrier(ControlCenter center) {
         velos = new ArrayList<>();
-        this.center=center;
+        this.center = center;
     }
 
     public void actionParInterval() {
@@ -51,12 +51,12 @@ public abstract class Ouvrier {
 
     // renvoyer les velos reparer au control center
     public void reprendre_velos_ouvriers() {
-        if (velos.size()>0) {
+        if (velos.size() > 0) {
             for (Velo velo : velos) {
                 velo.setEtat(EtatVehicule.DISPONIBLE);
             }
             center.ajouterVelosEnAttende(velos);
-            System.out.println("Le " + toString() + " a reparé des velos \n");
+            System.out.println("Le " + toString() + " a repare des velos \n");
             velos.clear();
         }
     }

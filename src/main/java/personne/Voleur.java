@@ -10,7 +10,7 @@ public class Voleur extends Personne {
 
     @Override
     public void retire_velo() {
-        
+
     }
 
     @Override

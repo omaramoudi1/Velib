@@ -10,67 +10,118 @@ import station.Station;
 import vehicule.velo.*;
 
 public class Velib {
+
    public static void main(String[] args) {
-      ControlCenter center = new ControlCenter();
+
+      ControlCenter center = ControlCenter.getInstance();
+
+      // ---------------- USERS ----------------
       List<User> users = new ArrayList<>();
-      users.add(new User(400.0f, "1",center));
-      users.add(new User(120.0f, "2",center));
-      users.add(new User(70.0f, "3",center));
+      users.add(new User(300.0f, "U1", center));
+      users.add(new User(180.0f, "U2", center));
+      users.add(new User(120.0f, "U3", center));
+      users.add(new User(90.0f, "U4", center));
+      users.add(new User(60.0f, "U5", center));
 
-      Station station1 = new Station(center,18, "1");
-      center.addStation(station1);
+      // ---------------- STATIONS ----------------
+      Station s1 = new Station(center, 16, "Station-1");
+      Station s2 = new Station(center, 15, "Station-2");
+      Station s3 = new Station(center, 14, "Station-3");
+      Station s4 = new Station(center, 10, "Station-4");
+      Station s5 = new Station(center, 19, "Station-5");
 
-      Station station2 = new Station(center,20, "2");
-      center.addStation(station2);
+      center.addStation(s1);
+      center.addStation(s2);
+      center.addStation(s3);
+      center.addStation(s4);
+      center.addStation(s5);
 
-      Station station3 = new Station(center,16, "3");
-      center.addStation(station3);
+      // ---------------- VELOS : Station 1 ----------------
+      s1.addBikes(new VeloClassique(10));
+      s1.addBikes(new DecorateurEclairage(new VeloClassique(4), 10));
+      s1.addBikes(new DecorateurPanier(new VeloClassique(1), 10));
+      s1.addBikes(new DecorateurSiegeEnfant(new VeloClassique(5), 10));
+      s1.addBikes(new DecorateurEclairage(new DecorateurPanier(new VeloClassique(3), 10), 10));
+      s1.addBikes(new DecorateurSiegeEnfant(new DecorateurEclairage(new VeloClassique(2), 10), 10));
 
-      Station station4 = new Station(center,20, "4");
-      center.addStation(station4);
+      s1.addBikes(new VeloElectrique(4));
+      s1.addBikes(new DecorateurEclairage(new VeloElectrique(5), 10));
+      s1.addBikes(new DecorateurPanier(new VeloElectrique(3), 10));
+      s1.addBikes(new DecorateurSiegeEnfant(new VeloElectrique(4), 10));
 
-      Station station5 = new Station(center,17, "5");
-      center.addStation(station5);
-      Velo velo1 = new VeloClassique(3);  //classique
-      Velo velo2 = new VeloElectrique(3);  //electrique
+      // ---------------- VELOS : Station 2 ----------------
+      s2.addBikes(new VeloClassique(5));
+      s2.addBikes(new DecorateurPanier(new VeloClassique(3), 10));
+      s2.addBikes(new DecorateurEclairage(new VeloClassique(3), 10));
+      s2.addBikes(new DecorateurSiegeEnfant(new VeloClassique(1), 10));
+      s2.addBikes(new DecorateurEclairage(new DecorateurSiegeEnfant(new VeloClassique(2), 10), 10));
 
-      Velo velo3 = new DecorateurEclairage(velo1, 3);   //classique + eclairage
-      Velo velo4 = new DecorateurSiegeEnfant(velo1, 3);   //classique + siege
-      Velo velo5 = new DecorateurPanier(velo1, 3);   // classique + panier
+      s2.addBikes(new VeloElectrique(2));
+      s2.addBikes(new DecorateurEclairage(new VeloElectrique(3), 10));
+      s2.addBikes(new DecorateurPanier(new VeloElectrique(1), 10));
+      s2.addBikes(new DecorateurSiegeEnfant(new VeloElectrique(1), 10));
+      s2.addBikes(new DecorateurPanier(new DecorateurEclairage(new VeloElectrique(1), 10), 10));
 
-      Velo velo6 = new DecorateurEclairage(velo2, 3);  //electrique + eclairage
-      Velo velo7 = new DecorateurSiegeEnfant(velo2, 3);  //electrique + siege
-      Velo velo8 = new DecorateurEclairage(velo2, 3);  //electrique + eclairage
+      // ---------------- VELOS : Station 3 ----------------
+      s3.addBikes(new VeloClassique(10));
+      s3.addBikes(new DecorateurEclairage(new VeloClassique(2), 10));
+      s3.addBikes(new DecorateurPanier(new VeloClassique(3), 10));
+      s3.addBikes(new DecorateurSiegeEnfant(new VeloClassique(2), 10));
 
-      Velo velo9 = new DecorateurEclairage(velo4, 3); // siege + eclairage + classique
-      Velo velo10 = new DecorateurSiegeEnfant(velo5, 3); // siege + panier + classique
-      Velo velo11 = new DecorateurEclairage(velo7, 3); // eclairage + siege + electrique
+      s3.addBikes(new VeloElectrique(2));
+      s3.addBikes(new DecorateurEclairage(new VeloElectrique(2), 10));
+      s3.addBikes(new DecorateurPanier(new VeloElectrique(2), 10));
+      s3.addBikes(new DecorateurSiegeEnfant(new VeloElectrique(1), 10));
+      s3.addBikes(new DecorateurEclairage(new DecorateurPanier(new VeloElectrique(2), 10), 10));
+      s3.addBikes(new DecorateurSiegeEnfant(new DecorateurEclairage(new VeloElectrique(2), 10), 10));
 
-      Velo velo12 = new DecorateurPanier(velo3, 3); // panier + eclairage + classique
-      Velo velo13 = new DecorateurPanier(velo6, 3); // panier + eclairage + electrique
-      Velo velo14 = new DecorateurPanier(velo7, 3); // siege + panier + electrique
-      station1.addBikes(velo1);
-      station1.addBikes(velo2);
-      station1.addBikes(velo3);
-      station1.addBikes(velo4);
-      station1.addBikes(velo5);
-      station2.addBikes(velo6);
-      station2.addBikes(velo7);
-      station2.addBikes(velo8);
-      station2.addBikes(velo9);
-      station2.addBikes(velo10);
-      station3.addBikes(velo11);
-      station3.addBikes(velo12);
-      station3.addBikes(velo13);
-      station3.addBikes(velo14);
-      Technicien tech = new Technicien("1",center);
+      // ---------------- VELOS : Station 4 ----------------
+      s4.addBikes(new VeloClassique(3));
+      s4.addBikes(new DecorateurPanier(new VeloClassique(2), 10));
+      s4.addBikes(new DecorateurEclairage(new DecorateurPanier(new VeloClassique(2), 10), 10));
+      s4.addBikes(new DecorateurSiegeEnfant(new VeloClassique(2), 10));
+      s4.addBikes(new DecorateurEclairage(new DecorateurSiegeEnfant(new VeloClassique(2), 10), 10));
+
+      s4.addBikes(new VeloElectrique(3));
+      s4.addBikes(new DecorateurEclairage(new VeloElectrique(2), 10));
+      s4.addBikes(new DecorateurPanier(new VeloElectrique(3), 10));
+      s4.addBikes(new DecorateurSiegeEnfant(new VeloElectrique(2), 10));
+      s4.addBikes(new DecorateurEclairage(new DecorateurSiegeEnfant(new VeloElectrique(3), 10), 10));
+
+      // ---------------- VELOS : Station 5 ----------------
+      s5.addBikes(new VeloClassique(4));
+      s5.addBikes(new DecorateurEclairage(new VeloClassique(5), 10));
+      s5.addBikes(new DecorateurPanier(new VeloClassique(3), 10));
+      s5.addBikes(new DecorateurSiegeEnfant(new VeloClassique(2), 10));
+      s5.addBikes(new DecorateurPanier(new DecorateurEclairage(new VeloClassique(1), 10), 10));
+      s5.addBikes(new DecorateurEclairage(new DecorateurSiegeEnfant(new VeloClassique(1), 10), 10));
+
+      s5.addBikes(new VeloElectrique(2));
+      s5.addBikes(new DecorateurEclairage(new VeloElectrique(2), 10));
+      s5.addBikes(new DecorateurPanier(new VeloElectrique(3), 10));
+      s5.addBikes(new DecorateurSiegeEnfant(new VeloElectrique(3), 10));
+
+      // ---------------- TECHNICIEN ----------------
+      Technicien tech = new Technicien("TECH-1", center);
+
+      // ---------------- SIMULATION ----------------
       for (int i = 0; i < 10; i++) {
-         System.out.println("\n tour " + (i + 1) + "\n");
+         System.out.println("\n===== Tour " + (i + 1) + " =====\n");
+
          tech.actionParInterval();
+
          for (User user : users) {
             user.actionParInterval(center);
          }
+
          center.actionParInterval();
+
+         System.out.println(
+               s1.size() + " | " +
+                     s2.size() + " | " +
+                     s3.size() + " | " +
+                     s4.size() + " | " +
+                     s5.size());
       }
    }
 }

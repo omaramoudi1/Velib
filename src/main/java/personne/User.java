@@ -8,21 +8,22 @@ import station.Station;
 import vehicule.EtatVehicule;
 import vehicule.velo.*;
 
-public class User extends Personne{
+public class User extends Personne {
     private float fonds;
     private Velo velo;
     private ControlCenter center;
-    public User(float fonds, String nom,ControlCenter center) {
+
+    public User(float fonds, String nom, ControlCenter center) {
         super(nom);
-        this.fonds = fonds;  
-        this.center=center;
+        this.fonds = fonds;
+        this.center = center;
     }
 
     public void actionParInterval(ControlCenter center) {
-        try{
-        deposer_velo();
-        retire_velo();}
-        catch(Exception e){
+        try {
+            deposer_velo();
+            retire_velo();
+        } catch (Exception e) {
             System.out.println(e);
         }
     }
@@ -38,41 +39,46 @@ public class User extends Personne{
             } while (station.isFull());
             station.retourner_bike(velo);
             System.out.println(
-                    "le " + toString() + " a deposé le " + velo.toString() + " dans la " + station.toString() + "\n");
+                    "le " + toString() + " a depose le " + velo.toString() + " dans la " + station.toString() + "\n");
             velo = null;
         }
     }
 
     // le user retire un velo
     @Override
-    public void retire_velo(){
-        if(velo != null){return;}
-        try{Station stationRandom = randomStation(center);
-        try{
-        Velo veloRandom = randomVelo(stationRandom);
-        float prix = veloRandom.cout();
-        if (getUserBalance() >= prix) {
-            stationRandom.louer_velo(veloRandom);
-            veloRandom.setEtat(EtatVehicule.EN_LOCATION);
-            this.velo = veloRandom;
-            System.out.println(
-                    "le " + toString() + " a retiré un " + veloRandom.toString() + " de " + stationRandom.toString());
-            payer(prix);
-        } else {
-            System.out.println(
-                    "Le User " + toString() + "n'as pas un solde suffisant pour louer un velo " + veloRandom + "\n"
-                            + "solde du " + toString() + " " + this.fonds
-                            + "\n" + "prix du velo: " + prix + "\n");
-                            return;
-        }}
-        catch(RuntimeException e){
-            System.out.println("Le " + this.toString() + " à voulu louer un velo de la " + stationRandom.toString() + " mais elle est vide");
+    public void retire_velo() {
+        if (velo != null) {
+            return;
+        }
+        try {
+            Station stationRandom = randomStation(center);
+            try {
+                Velo veloRandom = randomVelo(stationRandom);
+                float prix = veloRandom.cout();
+                if (getUserBalance() >= prix) {
+                    stationRandom.louer_velo(veloRandom);
+                    veloRandom.setEtat(EtatVehicule.EN_LOCATION);
+                    this.velo = veloRandom;
+                    System.out.println(
+                            "le " + toString() + " a retire un " + veloRandom.toString() + " de "
+                                    + stationRandom.toString());
+                    payer(prix);
+                } else {
+                    System.out.println(
+                            "Le " + toString() + " n'as pas un solde suffisant pour louer un velo " + veloRandom
+                                    + "\n"
+                                    + "solde du " + toString() + " " + this.fonds
+                                    + "\n" + "prix du velo: " + prix + "\n");
+                    return;
+                }
+            } catch (RuntimeException e) {
+                System.out.println("Le " + this.toString() + " a voulu louer un velo de la " + stationRandom.toString()
+                        + " mais elle est vide");
+            }
+        } catch (Exception e) {
+            System.out.println(e);
         }
     }
-    catch(Exception e){
-        System.out.println(e);
-    }
-}
 
     // une station random
     public Station randomStation(ControlCenter center) {
@@ -111,11 +117,11 @@ public class User extends Personne{
     }
 
     public void payer(float somme) {
-        if(this.fonds>=somme){
-        this.fonds = fonds - somme;
-        System.out.println(" et a payé :" + somme + "\n");
-        }else {
-            throw new RuntimeException(this.toString() + " n'a pas la somme à payer");
+        if (this.fonds >= somme) {
+            this.fonds = fonds - somme;
+            System.out.println(" et a paye :" + somme + "\n");
+        } else {
+            throw new RuntimeException(this.toString() + " n'a pas la somme a payer");
         }
     }
 
@@ -123,7 +129,6 @@ public class User extends Personne{
         return "User " + this.nom;
     }
 
-    
     protected void setVeloForTest(Velo v) {
         this.velo = v;
     }

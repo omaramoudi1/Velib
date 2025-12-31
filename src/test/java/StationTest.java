@@ -1,98 +1,177 @@
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-// import static org.junit.jupiter.api.Assertions.*;
-// import org.junit.jupiter.api.Test;
-// import vehicule.velo.Velo;
-// import station.Station;
+import control.ControlCenter;
+import station.Station;
+import vehicule.velo.Velo;
+import vehicule.velo.VeloClassique;
+import vehicule.velo.VeloElectrique;
 
-// class StationTest {
+class StationTest {
 
-//     @Test
-//     void testStationInitialisation() {
-//         Station s = new Station(5, "Bastille");
+    private ControlCenter center;
+    private Station station;
 
-//         assertEquals(5, s.getCapacity());
-//         assertTrue(s.isEmpty());
-//         assertFalse(s.isFull());
-//         assertEquals(0, s.size());
-//     }
+    @BeforeEach
+    void setup() {
+        center = mock(ControlCenter.class);
+        station = new Station(center, 5, "Bastille");
+    }
 
-//     @Test
-//     void testAddBike() {
-//         Station s = new Station(3, "Opera");
-//         Velo v = new Velo();
+    @Test
+    void testStationInitialisation() {
+        assertEquals(5, station.getCapacity());
+        assertTrue(station.isEmpty());
+        assertFalse(station.isFull());
+        assertEquals(0, station.size());
+        assertEquals("Station Bastille", station.toString());
+    }
 
-//         s.addBikes(v);
+    @Test
+    void testAddBike() {
+        Velo v = new VeloClassique(10);
+        station.addBikes(v);
 
-//         assertEquals(1, s.size());
-//         assertFalse(s.isEmpty());
-//         assertFalse(s.isFull());
-//     }
+        assertEquals(1, station.size());
+        assertFalse(station.isEmpty());
+        assertFalse(station.isFull());
+        verify(center).addBike();
+    }
 
-//     @Test
-//     void testAddBikeUntilFull() {
-//         Station s = new Station(2, "Lyon");
-//         s.addBikes(new Velo());
-//         s.addBikes(new Velo());
-
-//         assertEquals(2, s.size());
-//         assertTrue(s.isFull());
-//         assertFalse(s.isEmpty());
-//         assertEquals(1, s.comptFull);
-//     }
-
-//     @Test
-//     void testRemoveLastBike() {
-//         Station s = new Station(2, "Paris");
-//         Velo v1 = new Velo();
-//         Velo v2 = new Velo();
-
-//         s.addBikes(v1);
-//         s.addBikes(v2);
-
-//         Velo removed = s.remove();
-
-//         assertEquals(v2, removed);
-//         assertEquals(1, s.size());
-//         assertFalse(s.isFull());
-//     }
-
-//     @Test
-//     void testRemoveSpecificBike() {
-//         Station s = new Station(3, "Chatelet");
-//         Velo v1 = new Velo();
-//         Velo v2 = new Velo();
-//         Velo v3 = new Velo();
-
-//         s.addBikes(v1);
-//         s.addBikes(v2);
-//         s.addBikes(v3);
-
-//         s.remove(v2);
-
-//         assertEquals(2, s.size());
-//         assertFalse(s.getVelos().contains(v2));
-//     }
-
-//     @Test
-//     void testVerifyStatusEmpty() {
-//         Station s = new Station(5, "Test");
-//         s.verifyStatus(); // station déjà vide
-
-//         assertTrue(s.isEmpty());
-//         assertEquals(1, s.comptEmpty); // incrementeEmpty()
-//     }
-
-//     @Test
-//     void testFullCounterResetsWhenNotFull() {
-//         Station s = new Station(1, "Durand");
-//         s.addBikes(new Velo());
-
-//         assertEquals(1, s.comptFull);
-
-//         s.remove(); // repasse non full
+    @Test
+    void testAddBikeUntilFull() {
+        Velo v1 = new VeloClassique(10);
+        Velo v2 = new VeloClassique(10);
+        station = new Station(center, 2, "Lyon");
         
+        station.addBikes(v1);
+        station.addBikes(v2);
 
-//         assertEquals(0, s.comptFull);
-//     }
-// }
+        assertEquals(2, station.size());
+        assertTrue(station.isFull());
+        assertFalse(station.isEmpty());
+        assertEquals(1, station.comptFull);
+    }
+
+    @Test
+    void testRemoveLastBike() {
+        Velo v1 = new VeloClassique(10);
+        Velo v2 = new VeloClassique(10);
+
+        station.addBikes(v1);
+        station.addBikes(v2);
+
+        Velo removed = station.remove();
+
+        assertEquals(v2, removed);
+        assertEquals(1, station.size());
+        assertFalse(station.isFull());
+        verify(center, times(2)).addBike();
+        // remove() sans paramètre n'appelle pas decrease_nb_bikes(), seulement remove(Velo) le fait
+    }
+
+    @Test
+    void testRemoveSpecificBike() {
+        Velo v1 = new VeloClassique(10);
+        Velo v2 = new VeloClassique(10);
+        Velo v3 = new VeloClassique(10);
+
+        station.addBikes(v1);
+        station.addBikes(v2);
+        station.addBikes(v3);
+
+        station.remove(v2);
+
+        assertEquals(2, station.size());
+        assertFalse(station.getVelos().contains(v2));
+        verify(center, times(3)).addBike();
+        verify(center).decrease_nb_bikes();
+    }
+
+    @Test
+    void testRemoveFromEmptyStation() {
+        assertThrows(RuntimeException.class, () -> station.remove());
+    }
+
+    @Test
+    void testRemoveNonExistentBike() {
+        Velo v1 = new VeloClassique(10);
+        Velo v2 = new VeloClassique(10);
+        station.addBikes(v1);
+
+        assertThrows(IllegalArgumentException.class, () -> station.remove(v2));
+    }
+
+    @Test
+    void testVerifyStatusEmpty() {
+        station.verifyStatus();
+
+        assertTrue(station.isEmpty());
+        assertEquals(1, station.comptEmpty);
+    }
+
+    @Test
+    void testFullCounterResetsWhenNotFull() {
+        station = new Station(center, 1, "Durand");
+        Velo v = new VeloClassique(10);
+        station.addBikes(v);
+
+        assertEquals(1, station.comptFull);
+
+        station.remove();
+
+        assertEquals(0, station.comptFull);
+    }
+
+    @Test
+    void testRetournerBike() {
+        Velo v = new VeloClassique(10);
+        station.retourner_bike(v);
+
+        assertEquals(1, station.size());
+        assertTrue(station.getVelos().contains(v));
+        verify(center).addBike();
+        verify(center).decrease_nb_rented_bike();
+    }
+
+    @Test
+    void testLouerVelo() {
+        Velo v = new VeloClassique(10);
+        station.addBikes(v);
+        station.louer_velo(v);
+
+        assertEquals(0, station.size());
+        assertFalse(station.getVelos().contains(v));
+        verify(center).addRentedBike();
+    }
+
+    @Test
+    void testIncrementVol() {
+        Velo v = new VeloClassique(10);
+        station.addBikes(v);
+        // Test que incrementVol() ne lance pas d'exception quand size == 1
+        assertDoesNotThrow(() -> station.incrementVol());
+    }
+
+    @Test
+    void testIncrementVolOnlyWhenSizeIsOne() {
+        Velo v1 = new VeloClassique(10);
+        Velo v2 = new VeloClassique(10);
+        station.addBikes(v1);
+        station.addBikes(v2);
+        // Test que incrementVol() ne lance pas d'exception quand size != 1
+        assertDoesNotThrow(() -> station.incrementVol());
+    }
+
+    @Test
+    void testSetEmptyAndSetFull() {
+        station.setEmpty(false);
+        assertFalse(station.isEmpty());
+
+        station.setFull(true);
+        assertTrue(station.isFull());
+    }
+}

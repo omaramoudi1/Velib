@@ -103,7 +103,7 @@ public class Velib {
 
       // ---------------- TECHNICIEN ----------------
       Technicien tech = new Technicien("TECH-1", center);
-
+      Voleur voleur = new Voleur("1", center);
       // ---------------- SIMULATION ----------------
       for (int i = 0; i < 10; i++) {
          System.out.println("\n===== Tour " + (i + 1) + " =====\n");
@@ -115,7 +115,8 @@ public class Velib {
          }
 
          center.actionParInterval();
-
+         voleur.retire_velo();
+         System.out.println("Le nb de velos dans chaque stations: \n");
          System.out.println(
                s1.size() + " | " +
                      s2.size() + " | " +

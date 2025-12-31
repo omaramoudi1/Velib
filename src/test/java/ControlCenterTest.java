@@ -164,12 +164,12 @@ public class ControlCenterTest {
         Velo v2 = new VeloClassique(10);
         Velo v3 = new VeloClassique(10);
         Velo v4 = new VeloClassique(10);
-
+        Velo v5 = new VeloClassique(10);
         s1.addBikes(v1);
         s1.addBikes(v2);
         s1.addBikes(v3);
         s1.addBikes(v4);
-
+        s1.addBikes(v5);
         // redistributing() vérifie nb_bikes_disponible > 0 qui est calculé au début
         // et nécessite que nbBikes > nbRentedBikes
         center.redistributing();
@@ -179,7 +179,9 @@ public class ControlCenterTest {
         // On vérifie juste que la méthode s'exécute sans erreur
         assertTrue(s1.size() >= 0 && s1.size() <= 5);
         assertTrue(s2.size() >= 0 && s2.size() <= 5);
-    }
+        assertTrue(s1.size()==3 && s2.size()==2);
+        
+    }    
 
     @Test
     void testCheckStations() {

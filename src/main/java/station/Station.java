@@ -38,15 +38,6 @@ public class Station {
         }
     }
 
-    public void vol() {
-
-                Velo velo = velos.remove(0);
-                System.out.println("Un " + velo.toString() + " est vole de la " + toString() + "\n");
-                center.decrease_nb_bikes();
-                verifyStatus();
-            }
-     
-
     public void incrementEmpty() {
         comptEmpty += 1;
     }
@@ -58,6 +49,7 @@ public class Station {
     public void retourner_bike(Velo velo){
         addBikes(velo);
         center.decrease_nb_rented_bike();
+        center.addBike();
     }
         // ajouter un velo à la station
     public void addBikes(Velo bike) {
@@ -67,9 +59,7 @@ public class Station {
             center.addBike();
         } catch(Exception e){
             System.out.println("Station pleine!");
-        }
-        
-            
+        }      
     }
 
     // gerer les boolean isEmpty et isFull
@@ -88,18 +78,14 @@ public class Station {
             setFull(false);
             comptFull = 0;
         }
-        incrementVol();
-        if (comptVol > 2 && velos.size() == 1) {
-       essayer_voler();
-        }
+        incrementVol();        
     }
-public void essayer_voler(){
- Random random = new Random();
-            int chance = random.nextInt(2);
-            if (chance == 1) {
-            vol();
-            }
+
+public int getComptVol(){
+    return comptVol;
 }
+
+
     public List<Velo> getVelos() {
         return this.velos;
     }
@@ -139,6 +125,7 @@ public void essayer_voler(){
     public Velo remove() {
         if(velos.size()>0){
         Velo vl = velos.remove(velos.size() - 1);
+        center.decrease_nb_bikes();
         verifyStatus();
         return vl;}
         else{
@@ -151,6 +138,7 @@ public void essayer_voler(){
         try{
         remove(velo);
         center.addRentedBike();
+        center.decrease_nb_bikes();
     }
         catch(Exception e){
             System.out.println(e);

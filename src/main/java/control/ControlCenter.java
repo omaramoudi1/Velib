@@ -11,7 +11,7 @@ public class ControlCenter {
     private int nbBikes = 0;
     private int nbRentedBikes = 0;
     protected List<Velo> velos_en_attente = new ArrayList<>();
-    private int nb_bikes_disponible = nbBikes - nbRentedBikes;
+    
 
     private static final ControlCenter controlCenter = new ControlCenter();
 
@@ -68,6 +68,7 @@ public class ControlCenter {
 
     // round robin methode pour redistribuer les velos entre les stations
     public void redistributing() {
+        int nb_bikes_disponible = nbBikes - nbRentedBikes;
         if (nb_bikes_disponible > 0) {
             int moyenne = nb_bikes_disponible / stations.size();
             int nbStatMin = moyenne;
@@ -108,7 +109,7 @@ public class ControlCenter {
         velos_en_attente.clear();
         nbBikes = 0;
         nbRentedBikes = 0;
-        nb_bikes_disponible = 0;
+      
     }
 
     public void checkStations() {

@@ -41,6 +41,7 @@ public class User extends Personne {
             System.out.println(
                     "le " + toString() + " a depose le " + velo.toString() + " dans la " + station.toString() + "\n");
             velo = null;
+           
         }
     }
 
@@ -63,6 +64,7 @@ public class User extends Personne {
                             "le " + toString() + " a retire un " + veloRandom.toString() + " de "
                                     + stationRandom.toString());
                     payer(prix);
+
                 } else {
                     System.out.println(
                             "Le " + toString() + " n'as pas un solde suffisant pour louer un velo " + veloRandom

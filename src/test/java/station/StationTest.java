@@ -46,7 +46,7 @@ class StationTest {
         Velo v1 = new VeloClassique(10);
         Velo v2 = new VeloClassique(10);
         station = new Station(center, 2, "Lyon");
-
+        
         station.addBikes(v1);
         station.addBikes(v2);
 
@@ -70,8 +70,7 @@ class StationTest {
         assertEquals(1, station.size());
         assertFalse(station.isFull());
         verify(center, times(2)).addBike();
-        // remove() sans paramètre n'appelle pas decrease_nb_bikes(), seulement
-        // remove(Velo) le fait
+        // remove() sans paramètre n'appelle pas decrease_nb_bikes(), seulement remove(Velo) le fait
     }
 
     @Test

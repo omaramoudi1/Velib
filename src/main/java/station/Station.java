@@ -49,7 +49,7 @@ public class Station {
     public void retourner_bike(Velo velo){
         addBikes(velo);
         center.decrease_nb_rented_bike();
-        center.addBike();
+        //center.addBike();
     }
         // ajouter un velo à la station
     public void addBikes(Velo bike) {

@@ -10,16 +10,16 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <!-- Java 11 -->
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
-        <maven.compiler.release>11</maven.compiler.release>
+        <!-- Java 8 -->
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- JUnit -->
         <junit.jupiter.version>5.10.0</junit.jupiter.version>
 
-        <!-- Mockito -->
-        <mockito.version>5.11.0</mockito.version>
+        <!-- Mockito 4.x pour compatibilité Java 8 -->
+        <mockito.version>4.11.0</mockito.version>
     </properties>
 
     <dependencies>
@@ -52,6 +52,18 @@
 
     <build>
         <plugins>
+
+            <!-- Plugin de compilation Maven -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>8</source>
+                    <target>8</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
 
             <!-- Plugin permettant d'exécuter la classe main app.Velib -->
             <plugin>

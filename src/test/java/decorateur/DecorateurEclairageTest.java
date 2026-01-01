@@ -43,7 +43,7 @@ public class DecorateurEclairageTest {
         Velo velo = new VeloClassique(10);
         DecorateurEclairage d = new DecorateurEclairage(velo, 10);
 
-        assertEquals("un velo classique avec Eclairage ", d.toString());
+        assertEquals("velo classique avec Eclairage ", d.toString());
     }
 
     @Test
@@ -51,7 +51,7 @@ public class DecorateurEclairageTest {
         Velo velo = new VeloElectrique(10);
         DecorateurEclairage d = new DecorateurEclairage(velo, 10);
 
-        assertEquals("un velo electrique avec Eclairage ", d.toString());
+        assertEquals("velo electrique avec Eclairage ", d.toString());
     }
 
     @Test

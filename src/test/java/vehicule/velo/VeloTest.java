@@ -1,10 +1,10 @@
+package vehicule.velo;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
 import vehicule.EtatVehicule;
-import vehicule.velo.VeloClassique;
-import vehicule.velo.VeloElectrique;
+
 
 public class VeloTest {
 
@@ -17,7 +17,7 @@ public class VeloTest {
     @Test
     void testVeloClassiqueToString() {
         VeloClassique velo = new VeloClassique(10);
-        assertEquals("un velo classique ", velo.toString());
+        assertEquals("velo classique ", velo.toString());
     }
 
     @Test
@@ -49,7 +49,7 @@ public class VeloTest {
     @Test
     void testVeloElectriqueToString() {
         VeloElectrique velo = new VeloElectrique(10);
-        assertEquals("un velo electrique ", velo.toString());
+        assertEquals("velo electrique ", velo.toString());
     }
 
     @Test

@@ -8,6 +8,6 @@ public class VeloClassique extends Velo {
        super(n);
     }
     public String toString(){
-        return "un velo classique ";
+        return "velo classique ";
     }
 }

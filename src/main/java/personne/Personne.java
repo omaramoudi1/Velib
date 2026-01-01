@@ -1,6 +1,5 @@
 package personne;
 
-import control.ControlCenter;
 
 public abstract class Personne {
 protected String nom;

@@ -43,7 +43,7 @@ public class DecorateurSiegeEnfantTest {
         Velo velo = new VeloClassique(10);
         DecorateurSiegeEnfant d = new DecorateurSiegeEnfant(velo, 10);
 
-        assertEquals("un velo classique avec Siege Enfant ", d.toString());
+        assertEquals("velo classique avec Siege Enfant ", d.toString());
     }
 
     @Test
@@ -51,7 +51,7 @@ public class DecorateurSiegeEnfantTest {
         Velo velo = new VeloElectrique(10);
         DecorateurSiegeEnfant d = new DecorateurSiegeEnfant(velo, 10);
 
-        assertEquals("un velo electrique avec Siege Enfant ", d.toString());
+        assertEquals("velo electrique avec Siege Enfant ", d.toString());
     }
 
     @Test

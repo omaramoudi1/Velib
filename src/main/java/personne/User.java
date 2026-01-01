@@ -67,7 +67,7 @@ public class User extends Personne {
 
                 } else {
                     System.out.println(
-                            "Le " + toString() + " n'as pas un solde suffisant pour louer un velo " + veloRandom
+                            "Le " + toString() + " n'as pas un solde suffisant pour louer un " + veloRandom
                                     + "\n"
                                     + "solde du " + toString() + " " + this.fonds
                                     + "\n" + "prix du velo: " + prix + "\n");

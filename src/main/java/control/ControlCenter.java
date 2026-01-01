@@ -3,7 +3,6 @@ package control;
 import java.util.*;
 
 import station.Station;
-import vehicule.EtatVehicule;
 import vehicule.velo.Velo;
 
 public class ControlCenter {
@@ -26,45 +25,9 @@ public class ControlCenter {
 
     // l'execution de programme à chaque interval de temps
     public void actionParInterval() {
-        distribuerVelos(velos_en_attente);
-        checkStations();
+                checkStations();
     }
 
-    public void ajouterVelosEnAttende(List<Velo> velos) {
-        velos_en_attente.addAll(velos);
-    }
-
-    // distribuer les velos reparé sur les stations(station vide en priorité)
-    public void distribuerVelos(List<Velo> liste) {
-        if (liste == null || liste.isEmpty()) {
-            return;
-        } else {
-            boolean loop;
-            Station min;
-            boolean dist = false;
-            do {
-                loop = false;
-                min = null;
-                for (Station l : stations) {
-                    if (min == null || l.size() < min.size()) {
-                        min = l;
-                    }
-                }
-                if (min != null && min.size() < min.getCapacity() && (liste.size() > 0)) {
-                    Velo velo = liste.remove(0);
-                    min.addBikes(velo);
-                    addBike();
-                    velo.setEtat(EtatVehicule.DISPONIBLE);
-                    loop = true;
-                    dist = true;
-                }
-
-            } while (loop);
-            if (dist) {
-                System.out.println("On a distribuer les velos en attentes");
-            }
-        }
-    }
 
     // round robin methode pour redistribuer les velos entre les stations
     public void redistributing() {

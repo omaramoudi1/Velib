@@ -1,3 +1,4 @@
+package control;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -7,7 +8,6 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import control.ControlCenter;
 import station.Station;
 import vehicule.EtatVehicule;
 import vehicule.velo.Velo;
@@ -86,72 +86,6 @@ public class ControlCenterTest {
         assertEquals(1, center.getNbRentedBikes());
     }
 
-    @Test
-    void testAjouterVelosEnAttende() {
-        Velo v1 = new VeloClassique(10);
-        Velo v2 = new VeloElectrique(10);
-        List<Velo> velos = new ArrayList<>();
-        velos.add(v1);
-        velos.add(v2);
-
-        center.ajouterVelosEnAttende(velos);
-
-        assertEquals(2, center.getVelos_En_Attente().size());
-        assertTrue(center.getVelos_En_Attente().contains(v1));
-        assertTrue(center.getVelos_En_Attente().contains(v2));
-    }
-
-    @Test
-    void testDistribuerVelos() {
-        Station s1 = new Station(center, 3, "Station1");
-        Station s2 = new Station(center, 3, "Station2");
-        center.addStation(s1);
-        center.addStation(s2);
-
-        Velo v1 = new VeloClassique(10);
-        Velo v2 = new VeloElectrique(10);
-        List<Velo> velos = new ArrayList<>();
-        velos.add(v1);
-        velos.add(v2);
-
-        center.ajouterVelosEnAttende(velos);
-        center.distribuerVelos(center.getVelos_En_Attente());
-
-        assertTrue(center.getVelos_En_Attente().isEmpty());
-        assertEquals(EtatVehicule.DISPONIBLE, v1.getEtat());
-        assertEquals(EtatVehicule.DISPONIBLE, v2.getEtat());
-    }
-
-    @Test
-    void testDistribuerVelosPrioriteStationVide() {
-        Station s1 = new Station(center, 3, "Station1");
-        Station s2 = new Station(center, 3, "Station2");
-        Velo v1 = new VeloClassique(10);
-        s2.addBikes(v1);
-        center.addStation(s1);
-        center.addStation(s2);
-
-        Velo v2 = new VeloElectrique(10);
-        List<Velo> velos = new ArrayList<>();
-        velos.add(v2);
-
-        center.ajouterVelosEnAttende(velos);
-        center.distribuerVelos(center.getVelos_En_Attente());
-
-        assertEquals(1, s1.size());
-        assertEquals(1, s2.size());
-    }
-
-    @Test
-    void testDistribuerVelosListeVide() {
-        Station s1 = new Station(center, 3, "Station1");
-        center.addStation(s1);
-
-        center.distribuerVelos(new ArrayList<>());
-        center.distribuerVelos(null);
-
-        assertEquals(0, s1.size());
-    }
 
     @Test
     void testRedistributing() {

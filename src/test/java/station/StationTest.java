@@ -1,3 +1,5 @@
+package station;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -5,10 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import control.ControlCenter;
-import station.Station;
 import vehicule.velo.Velo;
 import vehicule.velo.VeloClassique;
-import vehicule.velo.VeloElectrique;
 
 class StationTest {
 

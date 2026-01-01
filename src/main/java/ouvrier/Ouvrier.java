@@ -52,10 +52,29 @@ public abstract class Ouvrier {
     // renvoyer les velos reparer au control center
     public void reprendre_velos_ouvriers() {
         if (velos.size() > 0) {
-            for (Velo velo : velos) {
-                velo.setEtat(EtatVehicule.DISPONIBLE);
+            boolean loop;
+            Station min;
+            boolean dist = false;
+            do {
+                loop = false;
+                min = null;
+                for (Station l : center.getStations()) {
+                    if (min == null || l.size() < min.size()) {
+                        min = l;
+                    }
+                }
+                if (min != null && min.size() < min.getCapacity() && (velos.size() > 0)) {
+                    Velo velo = velos.remove(0);
+                    min.addBikes(velo);
+                    velo.setEtat(EtatVehicule.DISPONIBLE);
+                    loop = true;
+                    dist = true;
+                }
+
+            } while (loop);
+            if (dist) {
+                System.out.println("On a distribuer les velos en attentes");
             }
-            center.ajouterVelosEnAttende(velos);
             System.out.println("Le " + toString() + " a repare des velos \n");
             velos.clear();
         }

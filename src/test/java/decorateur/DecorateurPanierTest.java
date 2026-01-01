@@ -1,7 +1,6 @@
 package decorateur;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -44,7 +43,7 @@ public class DecorateurPanierTest {
         Velo velo = new VeloClassique(10);
         DecorateurPanier d = new DecorateurPanier(velo, 10);
 
-        assertEquals("un velo classique avec Panier ", d.toString());
+        assertEquals("velo classique avec Panier ", d.toString());
     }
 
     @Test
@@ -52,7 +51,7 @@ public class DecorateurPanierTest {
         Velo velo = new VeloElectrique(10);
         DecorateurPanier d = new DecorateurPanier(velo, 10);
 
-        assertEquals("un velo electrique avec Panier ", d.toString());
+        assertEquals("velo electrique avec Panier ", d.toString());
     }
 
     @Test
